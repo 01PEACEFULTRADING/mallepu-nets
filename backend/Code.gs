@@ -10,7 +10,7 @@
 
 const TZ = 'Asia/Kolkata';
 // The bookings Google Sheet (works both as a standalone script and inside the sheet).
-const SHEET_ID = '1xAAcPXN8SX7RsB4Rs3wT-XfwD5DnOxLneykcSUmgDsc';
+const SHEET_ID = '1UdxpfIFN7riWC8RMRZr9fanmUghZX9NmMdu2OS2CYxY';
 function book_() {
   try { const a = SpreadsheetApp.getActiveSpreadsheet(); if (a) return a; } catch (e) {}
   return SpreadsheetApp.openById(SHEET_ID);
@@ -38,7 +38,7 @@ const DEFAULT_SETTINGS = [
   ['TAGLINE_TE','ఈరోజు ప్రాక్టీస్, రేపు అదరగొట్టు','Short line under the name (Telugu)'],
   ['LOCATION_URL','','Google Maps link of the net (share location → copy link). Shows a Get directions button'],
   ['LOCATION_TEXT','','Landmark / directions text, e.g. Near Hanuman temple, Vengalaipalle'],
-  ['APP_URL','','Link of the phone app (GitHub Pages), e.g. https://yourname.github.io/cricket-net/'],
+  ['APP_URL','https://01peacefultrading.github.io/mallepu-nets/','Link of the phone app (GitHub Pages)'],
   ['PRICE_WEEKDAY','100','₹ per person per hour, Mon–Fri'],
   ['PRICE_PEAK','200','₹ per person per hour, Sat/Sun, holidays and day after a holiday'],
   ['MIN_PLAYERS','2','Minimum players for a slot to run'],
@@ -52,11 +52,11 @@ const DEFAULT_SETTINGS = [
   ['MAX_VIDEO_MB','25','Largest proof video allowed (MB)'],
   ['UPI_ID','','Your UPI ID, e.g. name@okaxis'],
   ['CONTACT_PHONE','','Phone / WhatsApp shown to players'],
-  ['CONTACT_EMAIL','','Contact email shown to players'],
+  ['CONTACT_EMAIL','mallepucricketnets@gmail.com','Contact email shown to players'],
   ['ADMIN_PIN','change-me-now','Admin PIN — CHANGE THIS before sharing the app'],
-  ['ADMIN_EMAIL','','Gets an email for new bookings and proof uploads (optional)'],
+  ['ADMIN_EMAIL','mallepucricketnets@gmail.com','Gets an email for new bookings and proof uploads (optional)'],
   ['TERMS_VERSION','v4-2026-11','Change this to make everyone accept terms again'],
-  ['EXEMPT_EMAILS','','Comma-separated emails that skip OTP (e.g. your own)'],
+  ['EXEMPT_EMAILS','mallepucricketnets@gmail.com','Comma-separated emails that skip OTP (e.g. your own)'],
   ['MOTIVATION_HOURS','5,16','IST hours to send motivation notifications to everyone (blank = off)'],
   ['REMIND_BEFORE_MIN','60','Send slot reminder about this many minutes before start'],
   ['ASK_REVIEW','YES','Send "share your experience" notification after a slot (YES/NO)']
