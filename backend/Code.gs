@@ -59,6 +59,7 @@ const DEFAULT_SETTINGS = [
   ['EXEMPT_EMAILS','mallepucricketnets@gmail.com','Comma-separated emails that skip OTP (e.g. your own)'],
   ['MOTIVATION_HOURS','5,16','IST hours to send motivation notifications to everyone (blank = off)'],
   ['REMIND_BEFORE_MIN','60','Send slot reminder about this many minutes before start'],
+  ['FCM_PROJECT','','Firebase project id for notifications (filled during setup)'],
   ['ASK_REVIEW','YES','Send "share your experience" notification after a slot (YES/NO)']
 ];
 
@@ -114,6 +115,8 @@ function setup() {
   });
   const fill = function (name, rows) { const s = ss.getSheetByName(name); if (s.getLastRow() === 1) s.getRange(2, 1, rows.length, rows[0].length).setValues(rows); };
   fill('Settings', DEFAULT_SETTINGS);
+  const stS = ss.getSheetByName('Settings'); const have = stS.getRange(1, 1, stS.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });
+  DEFAULT_SETTINGS.forEach(function (r) { if (have.indexOf(r[0]) < 0) stS.appendRow(r); });
   fill('Seasons', DEFAULT_SEASONS);
   fill('Holidays', DEFAULT_HOLIDAYS);
   const os = ss.getSheetByName('Offers');
@@ -442,11 +445,17 @@ function emailTermsCopy(u, extraTitle, extraLines) {
 
 /* ============================== PUSH NOTIFICATIONS (Firebase) ============================== */
 
+/** Firebase project id: Settings FCM_PROJECT (simple mode, uses this Google account) or from the FCM_SA service-account JSON. */
+function fcmProject_() {
+  const sa = PropertiesService.getScriptProperties().getProperty('FCM_SA');
+  if (sa) { try { return JSON.parse(sa).project_id; } catch (e) {} }
+  return cfg('FCM_PROJECT') || '';
+}
 function fcmAccessToken_() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get('fcm_at'); if (hit) return hit;
   const saJson = PropertiesService.getScriptProperties().getProperty('FCM_SA');
-  if (!saJson) return null;
+  if (!saJson) return cfg('FCM_PROJECT') ? ScriptApp.getOAuthToken() : null;
   const sa = JSON.parse(saJson);
   const enc = function (o) { return Utilities.base64EncodeWebSafe(JSON.stringify(o)).replace(/=+$/, ''); };
   const now = Math.floor(Date.now() / 1000);
@@ -463,11 +472,11 @@ function fcmAccessToken_() {
 function pushTo(rows, msgFn, link) {
   if (!rows.length) return 0;
   const at = fcmAccessToken_(); if (!at) return 0;
-  const sa = JSON.parse(PropertiesService.getScriptProperties().getProperty('FCM_SA'));
-  const url = 'https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send';
+  const pid = fcmProject_(); if (!pid) return 0;
+  const url = 'https://fcm.googleapis.com/v1/projects/' + pid + '/messages:send';
   const reqs = rows.map(function (r) {
     const m = msgFn(r.lang === 'en' ? 'en' : 'te');
-    return { url: url, method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + at }, muteHttpExceptions: true,
+    return { url: url, method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + at, 'x-goog-user-project': pid }, muteHttpExceptions: true,
       payload: JSON.stringify({ message: { token: r.token, data: { title: m[0], body: m[1], link: link || cfg('APP_URL') || '' }, webpush: { headers: { Urgency: 'high', TTL: '3600' } } } }) };
   });
   let sent = 0;
@@ -1405,7 +1414,7 @@ function getConfig() {
     priceWeekday: num('PRICE_WEEKDAY'), pricePeak: num('PRICE_PEAK'), min: num('MIN_PLAYERS'), max: num('MAX_PLAYERS'), standard: num('STANDARD_PLAYERS'), extraPct: num('EXTRA_PERCENT'),
     cancelHours: num('CANCEL_HOURS'), claimHours: num('CLAIM_HOURS'), creditDays: num('CREDIT_DAYS'), maxVideoMb: num('MAX_VIDEO_MB'),
     upi: cfg('UPI_ID'), phone: cfg('CONTACT_PHONE'), email: cfg('CONTACT_EMAIL'),
-    days: days, terms: termsText(), url: appUrl(), today: todayIST(), push: !!PropertiesService.getScriptProperties().getProperty('FCM_SA')
+    days: days, terms: termsText(), url: appUrl(), today: todayIST(), push: !!fcmProject_()
   };
 }
 
