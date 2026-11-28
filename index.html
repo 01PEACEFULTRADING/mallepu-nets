@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Mallepu Cricket Nets</title>
+<meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mallepu Nets">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b6b3a;--g2:#13914f;--gl:#e7f5ec;--y:#ffb703;--r:#d62828;--ink:#1b1f1d;--mut:#6b7570;--card:#fff;--bg:#f3f6f4;--line:#dde5e0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Poppins,'Noto Sans Telugu',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:78px}
+body.te{font-family:'Noto Sans Telugu',Poppins,sans-serif}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:18px;line-height:1.2}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.lang{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--line)}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.mut{color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--g);color:#fff;text-decoration:none}
+.btn.block{width:100%}
+.btn.sec{background:var(--gl);color:var(--g)}
+.btn.warn{background:#fff1f1;color:var(--r)}
+.btn.wa{background:#25d366}
+.btn.y{background:var(--y);color:#222}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin:4px 0 10px}
+label{font-size:13px;font-weight:600;color:#33403a}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.hero{background:linear-gradient(160deg,#0b6b3a 0%,#0e8a4a 60%,#22a35f 100%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero .q{font-size:20px;font-weight:700;line-height:1.35;min-height:84px}
+.hero .ball{position:absolute;right:-18px;top:-18px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,#b5121b);opacity:.9}
+.hero .ball:after{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:2px dashed rgba(255,255,255,.8);transform:rotate(25deg)}
+.prices{display:flex;gap:10px}
+.price{flex:1;text-align:center;border-radius:12px;padding:12px 6px;background:var(--gl)}
+.price b{display:block;font-size:26px;color:var(--g)}
+.price.pk{background:#fff4d6}.price.pk b{color:#b26b00}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:6px 0 6px 38px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;text-align:center;line-height:26px;font-size:13px;font-weight:700}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.day{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;text-align:center;cursor:pointer;min-width:74px}
+.day .d1{font-size:12px;color:var(--mut)}.day .d2{font-weight:700;font-size:16px}.day .d3{font-size:11px;font-weight:600;color:var(--g)}
+.day.pk .d3{color:#b26b00}
+.day.on{background:var(--g);border-color:var(--g);color:#fff}.day.on .d1,.day.on .d3{color:#fff}
+.slot{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}
+.slot .tm{width:78px;font-weight:700;font-size:14px}
+.slot .mid{flex:1;min-width:0}
+.bar{height:7px;background:#e9eeeb;border-radius:4px;overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;background:var(--g2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11px;background:#eef3f0;border-radius:20px;padding:2px 8px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px}
+.b-CONFIRMED{background:#dcf5e5;color:#0b6b3a}.b-PENDING{background:#fff1c9;color:#8a5a00}.b-CREDIT_PENDING{background:#ffe3c9;color:#a04a00}
+.b-CANCELLED,.b-REJECTED,.b-NO_SHOW{background:#f0f0f0;color:#777}.b-PAID{background:#dcf5e5;color:#0b6b3a}.b-UNPAID{background:#ffe0e0;color:#b00}.b-CREDIT{background:#e6e0ff;color:#4b2db3}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;border:0;background:none;padding:9px 0 11px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--g);font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .pane{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px;max-height:88vh;overflow:auto}
+.roles{display:flex;gap:8px;margin:6px 0 12px}
+.roles button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 4px;font:inherit;cursor:pointer}
+.roles button span{display:block;font-size:24px}
+.roles button.on{border-color:var(--g);background:var(--gl);font-weight:700}
+.terms{max-height:240px;overflow:auto;background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 28px;font-size:13px;line-height:1.55}
+.terms li{margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90%;text-align:center}
+.tabs{display:flex;background:#e9eeeb;border-radius:10px;padding:3px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--g)}
+.rot{font-size:13px;background:#f7faf8;border-radius:10px;padding:8px 10px;margin-top:8px}
+.rot div{padding:3px 0;border-bottom:1px dashed #dfe7e2}.rot div:last-child{border:0}
+.dues{background:#fff4f4;border-color:#ffd0d0}
+.loader{text-align:center;padding:30px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:10px}
+.foot a{color:var(--mut)}
+</style>
+<style>
+.banner{display:flex;gap:10px;align-items:center;background:#fff8e1;border:1px solid #ffe08a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.banner .btn{flex:0 0 auto}
+.credit{background:#eef7ff;border-color:#cfe4ff}
+.season{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 10px;font-size:12px;margin-top:6px}
+.prog{height:8px;background:#e9eeeb;border-radius:4px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--g2);transition:width .3s}
+nav{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand" id="brand">🏏 Cricket Net<small id="sub"></small></div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+  </div>
+</header>
+<main id="view"><div class="loader">Loading… / లోడ్ అవుతోంది…</div></main>
+<div class="foot" id="foot"></div>
+<nav id="nav">
+  <button data-v="home" onclick="go('home')"><span>🏠</span><b data-t="nHome"></b></button>
+  <button data-v="book" onclick="go('book')"><span>📅</span><b data-t="nBook"></b></button>
+  <button data-v="my" onclick="go('my')"><span>🧢</span><b data-t="nMy"></b></button>
+  <button data-v="rules" onclick="go('rules')"><span>📜</span><b data-t="nRules"></b></button>
+</nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+var T = {
+ en:{nHome:'Home',nBook:'Book',nMy:'My Bookings',nRules:'Rules',
+  heroSub:'1 net • 1 hour • up to 6 friends',bookNow:'Book a slot now',
+  weekday:'Mon – Fri',peak:'Sat, Sun & holidays',perHead:'per person / hour',
+  timings:'Open daily 6 AM – 6 PM, hourly slots',how:'How it works',
+  s1:'Register once with your mobile & email (OTP)',s2:'Pick a date and hour — book it or ask to join friends',
+  s3:'Existing players approve new joiners (link on WhatsApp / email)',s4:'Pay ₹ by UPI or cash, play, stay fit!',
+  why:'Why play?',contact:'Contact',login:'Login',register:'Register',
+  loginWith:'Mobile number or email',sendOtp:'Send OTP',otp:'Enter 6-digit OTP',verify:'Verify & continue',
+  name:'Full name',father:"Father's name",mobile:'Mobile (10 digits)',email:'Email (OTP comes here)',village:'Village',address:'Address (optional)',
+  minor:'I am under 18 — my parent/guardian is filling this and accepts the terms',
+  accept:'I have read and accept the Terms & Conditions',termsTitle:'Terms & Conditions',
+  otpSentTo:'OTP sent to',registerBtn:'Accept terms with OTP & register',
+  free:'free',spots:'spots',players:'players',full:'Full',past:'Closed',closed:'Closed',
+  bookSlot:'Book',join:'Ask to join',youIn:'You are in',youPending:'Waiting approval',youCredit:'Accept pay-later',
+  needMore:'Needs {n} more to play',chooseRole:'I want to',bat:'Bat',bowl:'Bowl',both:'Both',
+  note:'Note for group (optional)',confirm:'Confirm booking',price:'Price',
+  booked:'Booked! ✅',requested:'Request sent! ⏳',requestedHelp:'Players in this slot must approve you. Share the link in your WhatsApp group so they approve quickly.',
+  bookedHelp:'Invite friends to fill the slot (max {m}). Pay before play.',shareWa:'Share on WhatsApp',payUpi:'Pay ₹{p} by UPI',
+  myDues:'Pending dues',approvals:'Join requests for your slots',approve:'Approve',reject:'Reject',
+  upcoming:'Upcoming',history:'History',noBookings:'No bookings yet. Book your first slot!',cancel:'Cancel',
+  cancelQ:'Cancel this booking?',rotation:'Batting rotation',turn:'Turn',min:'min',bats:'bats',othersBowl:'others bowl',
+  acceptCredit:'Accept pay later',creditHelp:'Admin added this session on credit. Accept with OTP that you will pay ₹{p} later.',
+  logout:'Logout',hello:'Hello',rulesTitle:'Rules & Terms',conduct:'Play hard, play fair, no fights. Enjoy the game!',
+  reacceptTitle:'Terms updated',reacceptHelp:'Please read and accept the updated terms with OTP to continue booking.',
+  reqTitle:'Join request',wantsJoin:'wants to join your slot',as:'as',
+  admin:'Admin',pin:'Admin PIN',enter:'Enter',teammates:'Players',call:'Call',loading:'Loading…',
+  peakDay:'Peak',today:'Today',tomorrow:'Tomorrow',ok:'OK',close:'Close',
+  quotes:[
+   '₹100 for one hour of fitness — less than a plate of junk food.',
+   'Match tomorrow? Practise today, perform tomorrow.',
+   'Put the phone down. Pick the bat up.',
+   'Spend ₹100 on health today, save thousands on hospitals later.',
+   'Bring your friends — 6 players, 1 net, endless fun.',
+   'Stay active, stay young — old age comes late, less illness, more life.',
+   'Skip one party, gain one hour of real energy.'
+  ],
+  whyList:['An hour of batting & bowling = real cardio, strength and focus','Cheaper than snacks, cool drinks and time-pass','Practise with friends before every match','Morning or evening — pick the hour that suits you']
+ },
+ te:{nHome:'హోమ్',nBook:'బుక్',nMy:'నా బుకింగ్‌లు',nRules:'నియమాలు',
+  heroSub:'1 నెట్ • 1 గంట • 6 మంది స్నేహితులు',bookNow:'ఇప్పుడే స్లాట్ బుక్ చేయండి',
+  weekday:'సోమ – శుక్ర',peak:'శని, ఆది & సెలవులు',perHead:'ఒక్కరికి / గంటకు',
+  timings:'ప్రతి రోజు ఉదయం 6 – సాయంత్రం 6, గంటకో స్లాట్',how:'ఎలా పనిచేస్తుంది',
+  s1:'మొబైల్ & ఇమెయిల్‌తో ఒక్కసారి నమోదు (OTP)',s2:'తేదీ, గంట ఎంచుకోండి — బుక్ చేయండి లేదా స్నేహితులతో చేరండి',
+  s3:'స్లాట్‌లో ఉన్నవారు కొత్తవారిని ఆమోదిస్తారు (WhatsApp / ఇమెయిల్ లింక్)',s4:'UPI లేదా నగదుతో చెల్లించండి, ఆడండి, ఫిట్‌గా ఉండండి!',
+  why:'ఎందుకు ఆడాలి?',contact:'సంప్రదించండి',login:'లాగిన్',register:'నమోదు',
+  loginWith:'మొబైల్ నంబర్ లేదా ఇమెయిల్',sendOtp:'OTP పంపండి',otp:'6 అంకెల OTP నమోదు చేయండి',verify:'ధృవీకరించి కొనసాగండి',
+  name:'పూర్తి పేరు',father:'తండ్రి పేరు',mobile:'మొబైల్ (10 అంకెలు)',email:'ఇమెయిల్ (OTP ఇక్కడికి వస్తుంది)',village:'ఊరు',address:'చిరునామా (ఐచ్ఛికం)',
+  minor:'నా వయసు 18 లోపు — నా తల్లిదండ్రులు/సంరక్షకులు ఇది నింపి నిబంధనలు అంగీకరిస్తున్నారు',
+  accept:'నియమ నిబంధనలు చదివి అంగీకరిస్తున్నాను',termsTitle:'నియమ నిబంధనలు',
+  otpSentTo:'OTP పంపబడింది:',registerBtn:'OTP తో అంగీకరించి నమోదు చేయండి',
+  free:'ఖాళీ',spots:'స్థానాలు',players:'ఆటగాళ్లు',full:'నిండింది',past:'ముగిసింది',closed:'మూసివేయబడింది',
+  bookSlot:'బుక్',join:'చేరడానికి అడగండి',youIn:'మీరు ఉన్నారు',youPending:'ఆమోదం కోసం',youCredit:'తర్వాత చెల్లింపు అంగీకరించండి',
+  needMore:'ఆడటానికి ఇంకా {n} మంది కావాలి',chooseRole:'నేను చేయాలనుకుంటున్నది',bat:'బ్యాటింగ్',bowl:'బౌలింగ్',both:'రెండూ',
+  note:'గ్రూప్‌కు సందేశం (ఐచ్ఛికం)',confirm:'బుకింగ్ నిర్ధారించండి',price:'ధర',
+  booked:'బుక్ అయింది! ✅',requested:'అభ్యర్థన పంపబడింది! ⏳',requestedHelp:'ఈ స్లాట్‌లోని ఆటగాళ్లు మిమ్మల్ని ఆమోదించాలి. త్వరగా ఆమోదించేలా మీ WhatsApp గ్రూప్‌లో లింక్ పంపండి.',
+  bookedHelp:'స్లాట్ నింపడానికి స్నేహితులను పిలవండి (గరిష్ఠం {m}). ఆడే ముందు చెల్లించండి.',shareWa:'WhatsApp లో పంపండి',payUpi:'UPI ద్వారా ₹{p} చెల్లించండి',
+  myDues:'చెల్లించాల్సిన బకాయి',approvals:'మీ స్లాట్‌లకు చేరిక అభ్యర్థనలు',approve:'ఆమోదించు',reject:'తిరస్కరించు',
+  upcoming:'రాబోయేవి',history:'గతం',noBookings:'ఇంకా బుకింగ్‌లు లేవు. మీ మొదటి స్లాట్ బుక్ చేయండి!',cancel:'రద్దు',
+  cancelQ:'ఈ బుకింగ్ రద్దు చేయాలా?',rotation:'బ్యాటింగ్ వరుస',turn:'టర్న్',min:'ని.',bats:'బ్యాటింగ్',othersBowl:'మిగతావారు బౌలింగ్',
+  acceptCredit:'తర్వాత చెల్లింపు అంగీకరించండి',creditHelp:'అడ్మిన్ ఈ సెషన్‌ను క్రెడిట్‌పై జోడించారు. ₹{p} తర్వాత చెల్లిస్తానని OTP తో అంగీకరించండి.',
+  logout:'లాగౌట్',hello:'నమస్తే',rulesTitle:'నియమాలు & నిబంధనలు',conduct:'బాగా ఆడండి, న్యాయంగా ఆడండి, గొడవలు వద్దు. ఆటను ఆస్వాదించండి!',
+  reacceptTitle:'నిబంధనలు మారాయి',reacceptHelp:'బుకింగ్ కొనసాగించడానికి కొత్త నిబంధనలు చదివి OTP తో అంగీకరించండి.',
+  reqTitle:'చేరిక అభ్యర్థన',wantsJoin:'మీ స్లాట్‌లో చేరాలనుకుంటున్నారు',as:'పాత్ర:',
+  admin:'అడ్మిన్',pin:'అడ్మిన్ PIN',enter:'ప్రవేశించు',teammates:'ఆటగాళ్లు',call:'కాల్',loading:'లోడ్ అవుతోంది…',
+  peakDay:'పీక్',today:'ఈరోజు',tomorrow:'రేపు',ok:'సరే',close:'మూసివేయి',
+  quotes:[
+   'గంట ఫిట్‌నెస్‌కు ₹100 — ఒక ప్లేట్ జంక్ ఫుడ్ కంటే తక్కువ.',
+   'రేపు మ్యాచ్ ఉందా? ఈరోజు ప్రాక్టీస్ చేయండి, రేపు అదరగొట్టండి.',
+   'ఫోన్ పక్కన పెట్టు. బ్యాట్ చేతబట్టు.',
+   'ఈరోజు ఆరోగ్యంపై ₹100, రేపు ఆసుపత్రి ఖర్చులో వేలల్లో ఆదా.',
+   'స్నేహితులతో రండి — 6 మంది, 1 నెట్, అంతులేని ఆనందం.',
+   'చురుకుగా ఉండు, యవ్వనంగా ఉండు — వృద్ధాప్యం ఆలస్యం, రోగాలు తక్కువ, జీవితం ఎక్కువ.',
+   'ఒక పార్టీ మానేయండి, ఒక గంట నిజమైన శక్తి పొందండి.'
+  ],
+  whyList:['గంట బ్యాటింగ్ & బౌలింగ్ = మంచి వ్యాయామం, బలం, ఏకాగ్రత','స్నాక్స్, కూల్ డ్రింక్స్, టైమ్‌పాస్ కంటే తక్కువ ఖర్చు','ప్రతి మ్యాచ్ ముందు స్నేహితులతో ప్రాక్టీస్','ఉదయం లేదా సాయంత్రం — మీకు నచ్చిన గంట ఎంచుకోండి']
+ }
+};
+
+Object.assign(T.en,{
+  install:'Install the app on your phone',installBtn:'Install',iosInstall:'On iPhone: tap Share ⬆️ then “Add to Home Screen”.',
+  notifOn:'Turn on notifications for reminders & fitness tips',notifBtn:'Turn on',notifDone:'Notifications are on ✅',notifBlocked:'Notifications are blocked. Allow them in phone settings for this app.',
+  season:'Season',makeups:'My make-up slots',useMakeup:'Use now',makeupFor:'Make-up for',expires:'use by',
+  usingMakeup:'Booking with make-up credit — no charge',cancelMakeup:'Don\'t use credit',
+  rainBtn:'Rain / disturbance? Upload proof',rainTitle:'Make-up slot request',
+  rainHelp:'No refunds. If rain or a disturbance stopped play, record a 10–20 second video (or photo) at the net and upload it. After admin checks it, you get a free slot of your choice.',
+  reason:'Reason',rain:'Rain',disturbance:'Other disturbance (power cut, ground issue…)',chooseFile:'Record / choose video or photo',
+  submit:'Submit',uploading:'Uploading… please keep the app open',claimSent:'Proof sent ✅ Admin will check it soon.',
+  tooBig:'File is too big. Record only 10–20 seconds.',claim_PENDING:'Proof under review',claim_APPROVED:'Make-up given',claim_REJECTED:'Proof rejected',
+  s4:'Pay by UPI or cash. Rain? Upload proof and get a make-up slot — no refunds.',free0:'Free',
+  noteOpt:'What happened? (optional)',directions:'Get directions',playersTitle:'Players',you:'You',addFriend:'+ Friend (mobile)',addGuest:'+ Guest (name)',guestPh:'Guest name',friendPh:'Friend\'s 10-digit mobile',
+  remove:'Remove',totalCost:'Total',extraNote:'Best with {s} players. Player {n} onwards: +{p}% each.',payAll:'One person can pay for everyone.',
+  addPlayers:'+ Add players',addPlayersTitle:'Add players to this booking',addConfirm:'Add players',added:'Players added ✅',
+  cancelPostpone:'Cancel / Postpone',postponeQ:'Cancel or postpone this booking?\n\nIf paid, the amount becomes a make-up slot you can book next week or next month (within {d} days). No refunds.',
+  groupTotal:'Group total',groupDue:'To pay',whyTitle:'Why 4 players is best',
+  whyText:'With 4 players everyone gets at least 15 minutes of batting and 15 minutes of bowling every hour. Fewer players = better quality practice, less damage to the nets, and better value for your money. You can still bring up to {m} — each player after 4 pays 50% extra.',
+  faqTitle:'Frequently asked questions',playersShort:'players',best:'best',usingCredits:'Your make-up credits will be used first (free).',pairFor2:'for 2 players',each:'each',spotsLeft:'{n} of {m} offer spots left',offerFull:'Offer full — thank you!',
+  bookFriend:'Book with a friend',bookPair:'🎉 Launch offer (2 players)',bookSolo:'👥 Me + friends',friendMobile:'Friend\'s mobile number (must be registered)',friendRole:'Friend wants to',
+  pairNote:'Both players get the slot. Pay ₹{p} together before play.',partnerNotReg:'Your friend is not registered yet. Send them the app link — registering takes 1 minute.',
+  inviteFriend:'Invite friend on WhatsApp',offerUsed:'You have already used the launch offer. You can still book normally.',offerGone:'Launch offer is full. You can still book normally.',
+  pairWith:'with',weekendToo:'Sat/Sun too:',offerTitle:'Offer',offerTill:'Offer till',
+  reviewsTitle:'What players say',shareExp:'Share your experience',expTitle:'How was your practice?',expHelp:'Tell others about your practice, fitness and confidence. Approved reviews appear in the app.',
+  expPh:'e.g. Batting improved a lot, felt fresh and confident!',expThanks:'Thank you! ⭐ Your experience will be shown after a quick check.',st_AVAILABLE:'Available',st_USED:'Used',st_EXPIRED:'Expired',st_PENDING:'Under review',st_REJECTED:'Rejected'
+});
+Object.assign(T.te,{
+  install:'యాప్‌ను మీ ఫోన్‌లో ఇన్‌స్టాల్ చేసుకోండి',installBtn:'ఇన్‌స్టాల్',iosInstall:'iPhone లో: Share ⬆️ నొక్కి “Add to Home Screen” ఎంచుకోండి.',
+  notifOn:'రిమైండర్‌లు & ఫిట్‌నెస్ సందేశాల కోసం నోటిఫికేషన్‌లు ఆన్ చేయండి',notifBtn:'ఆన్ చేయి',notifDone:'నోటిఫికేషన్‌లు ఆన్‌లో ఉన్నాయి ✅',notifBlocked:'నోటిఫికేషన్‌లు బ్లాక్ అయ్యాయి. ఫోన్ సెట్టింగ్స్‌లో ఈ యాప్‌కు అనుమతి ఇవ్వండి.',
+  season:'సీజన్',makeups:'నా మేకప్ స్లాట్‌లు',useMakeup:'ఇప్పుడు వాడు',makeupFor:'దీనికి మేకప్:',expires:'గడువు',
+  usingMakeup:'మేకప్ క్రెడిట్‌తో బుకింగ్ — ఛార్జ్ లేదు',cancelMakeup:'క్రెడిట్ వాడవద్దు',
+  rainBtn:'వర్షం / అంతరాయమా? ఆధారం అప్‌లోడ్ చేయండి',rainTitle:'మేకప్ స్లాట్ అభ్యర్థన',
+  rainHelp:'డబ్బు తిరిగి ఇవ్వబడదు. వర్షం లేదా అంతరాయం వల్ల ఆట ఆగితే, నెట్ దగ్గర 10–20 సెకన్ల వీడియో (లేదా ఫోటో) తీసి అప్‌లోడ్ చేయండి. అడ్మిన్ పరిశీలించిన తర్వాత, మీకు నచ్చిన ఉచిత స్లాట్ లభిస్తుంది.',
+  reason:'కారణం',rain:'వర్షం',disturbance:'ఇతర అంతరాయం (కరెంట్ పోవడం, గ్రౌండ్ సమస్య…)',chooseFile:'వీడియో లేదా ఫోటో తీయండి / ఎంచుకోండి',
+  submit:'పంపండి',uploading:'అప్‌లోడ్ అవుతోంది… యాప్ మూసివేయకండి',claimSent:'ఆధారం పంపబడింది ✅ అడ్మిన్ త్వరలో పరిశీలిస్తారు.',
+  tooBig:'ఫైల్ చాలా పెద్దది. 10–20 సెకన్లు మాత్రమే రికార్డ్ చేయండి.',claim_PENDING:'ఆధారం పరిశీలనలో ఉంది',claim_APPROVED:'మేకప్ ఇవ్వబడింది',claim_REJECTED:'ఆధారం తిరస్కరించబడింది',
+  s4:'UPI లేదా నగదుతో చెల్లించండి. వర్షమా? ఆధారం అప్‌లోడ్ చేసి మేకప్ స్లాట్ పొందండి — డబ్బు తిరిగి ఇవ్వబడదు.',free0:'ఉచితం',
+  noteOpt:'ఏం జరిగింది? (ఐచ్ఛికం)',directions:'దారి చూపించు',playersTitle:'ఆటగాళ్లు',you:'మీరు',addFriend:'+ స్నేహితుడు (మొబైల్)',addGuest:'+ అతిథి (పేరు)',guestPh:'అతిథి పేరు',friendPh:'స్నేహితుడి 10 అంకెల మొబైల్',
+  remove:'తీసివేయి',totalCost:'మొత్తం',extraNote:'{s} మందితో ఉత్తమం. {n}వ ఆటగాడి నుండి ఒక్కొక్కరికి +{p}%.',payAll:'అందరి తరఫున ఒక్కరే చెల్లించవచ్చు.',
+  addPlayers:'+ ఆటగాళ్లను చేర్చు',addPlayersTitle:'ఈ బుకింగ్‌కు ఆటగాళ్లను చేర్చండి',addConfirm:'ఆటగాళ్లను చేర్చు',added:'ఆటగాళ్లు చేర్చబడ్డారు ✅',
+  cancelPostpone:'రద్దు / వాయిదా',postponeQ:'ఈ బుకింగ్ రద్దు లేదా వాయిదా చేయాలా?\n\nచెల్లించి ఉంటే, ఆ మొత్తం మేకప్ స్లాట్‌గా మారుతుంది — వచ్చే వారం లేదా వచ్చే నెల ({d} రోజుల లోపు) బుక్ చేసుకోవచ్చు. డబ్బు తిరిగి ఇవ్వబడదు.',
+  groupTotal:'గ్రూప్ మొత్తం',groupDue:'చెల్లించాల్సింది',whyTitle:'4 మంది ఎందుకు ఉత్తమం',
+  whyText:'4 మంది ఉంటే ప్రతి గంటలో ప్రతి ఒక్కరికీ కనీసం 15 నిమిషాల బ్యాటింగ్, 15 నిమిషాల బౌలింగ్ లభిస్తుంది. తక్కువ మంది = నాణ్యమైన ప్రాక్టీస్, నెట్లకు తక్కువ నష్టం, మీ డబ్బుకు మంచి విలువ. {m} మంది వరకు రావచ్చు — 4 మంది తర్వాత ప్రతి ఆటగాడు 50% అదనంగా చెల్లించాలి.',
+  faqTitle:'తరచుగా అడిగే ప్రశ్నలు',playersShort:'మంది',best:'ఉత్తమం',usingCredits:'మీ మేకప్ క్రెడిట్‌లు ముందుగా వాడబడతాయి (ఉచితం).',pairFor2:'ఇద్దరికి',each:'ఒక్కొక్కరికి',spotsLeft:'{m} లో {n} ఆఫర్ స్థానాలు మిగిలాయి',offerFull:'ఆఫర్ పూర్తయింది — ధన్యవాదాలు!',
+  bookFriend:'స్నేహితుడితో బుక్ చేయండి',bookPair:'🎉 ప్రారంభ ఆఫర్ (ఇద్దరు)',bookSolo:'👥 నేను + స్నేహితులు',friendMobile:'స్నేహితుడి మొబైల్ నంబర్ (నమోదై ఉండాలి)',friendRole:'స్నేహితుడు చేయాలనుకునేది',
+  pairNote:'ఇద్దరికీ స్లాట్ లభిస్తుంది. ఆడే ముందు కలిసి ₹{p} చెల్లించండి.',partnerNotReg:'మీ స్నేహితుడు ఇంకా నమోదు కాలేదు. యాప్ లింక్ పంపండి — నమోదుకు 1 నిమిషం చాలు.',
+  inviteFriend:'WhatsApp లో స్నేహితుడిని పిలవండి',offerUsed:'మీరు ఇప్పటికే ప్రారంభ ఆఫర్ వాడుకున్నారు. సాధారణంగా బుక్ చేయవచ్చు.',offerGone:'ప్రారంభ ఆఫర్ పూర్తయింది. సాధారణంగా బుక్ చేయవచ్చు.',
+  pairWith:'తో',weekendToo:'శని/ఆది కూడా:',offerTitle:'ఆఫర్',offerTill:'ఆఫర్ గడువు',
+  reviewsTitle:'ఆటగాళ్లు ఏమంటున్నారు',shareExp:'మీ అనుభవం పంచుకోండి',expTitle:'మీ ప్రాక్టీస్ ఎలా ఉంది?',expHelp:'మీ ప్రాక్టీస్, ఫిట్‌నెస్, ఆత్మవిశ్వాసం గురించి ఇతరులకు చెప్పండి. ఆమోదించిన అభిప్రాయాలు యాప్‌లో కనిపిస్తాయి.',
+  expPh:'ఉదా: బ్యాటింగ్ చాలా మెరుగైంది, ఉత్సాహంగా, నమ్మకంగా అనిపించింది!',expThanks:'ధన్యవాదాలు! ⭐ పరిశీలన తర్వాత మీ అనుభవం కనిపిస్తుంది.',st_AVAILABLE:'అందుబాటులో ఉంది',st_USED:'వాడేశారు',st_EXPIRED:'గడువు ముగిసింది',st_PENDING:'పరిశీలనలో',st_REJECTED:'తిరస్కరించబడింది'
+});
+// replace the old "strong old age" line everywhere
+T.en.quotes=T.en.quotes.map(function(q){return /strong old age/.test(q)?'Stay active, stay young — old age comes late, less illness, more life.':q});
+T.te.quotes=T.te.quotes.map(function(q){return /బలమైన వృద్ధాప్యం/.test(q)?'చురుకుగా ఉండు, యవ్వనంగా ఉండు — వృద్ధాప్యం ఆలస్యం, రోగాలు తక్కువ, జీవితం ఎక్కువ.':q});
+T.en.quotes.push('Only one life — enjoy it, keep it fit.','Bored of exercise? Play the game you love and stay fit.');
+T.te.quotes.push('ఒకటే జీవితం — ఆనందించండి, ఫిట్‌గా ఉండండి.','వ్యాయామం బోర్ కొడుతోందా? మీకు ఇష్టమైన ఆట ఆడి ఫిట్‌గా ఉండండి.');
+
+var FAQ={
+ en:[
+  ['How do I book?','Register once with your mobile and email (OTP). Open Book, pick a date and an hour, add your friends or guests, see the total and confirm. Share the slot on WhatsApp.'],
+  ['How many players can play in one hour?','The standard is 4 players. You can bring up to {m}, but each player after the 4th pays 50% extra — on normal, weekend and offer prices. The app shows the exact cost before you confirm.'],
+  ['Why only 4 at the normal price?','With 4 players everyone gets at least 15 minutes of batting and 15 minutes of bowling every hour. Fewer players means better quality practice, less damage to the nets, and better value for your money.'],
+  ['What are the prices?','Mon–Fri ₹{w} per person per hour. Saturday, Sunday, Telangana holidays and the day after a holiday ₹{pk} per person. Launch offers are shown on the home screen.'],
+  ['Can one person pay for the whole group?','Yes. Add friends by mobile number (they must be registered) or guests by name. Anyone can pay the full amount by UPI or cash. The person who adds guests is responsible for them following the rules.'],
+  ['Can I add more players after booking?','Yes. In My Bookings tap “+ Add players” on your booking before the slot starts. The extra cost is shown before you confirm.'],
+  ['I can\'t come. Can I cancel or postpone?','Please tell us 4–5 hours before. You can cancel or postpone in the app until {c} hours before the slot. If you already paid, the amount becomes a make-up slot — book any free slot next week or next month (within {d} days). There are no refunds.'],
+  ['What if I don\'t come and don\'t cancel?','A confirmed slot that is not cancelled in time and not played expires. It is not refunded and any unpaid amount is still due. So please use it or postpone it in time.'],
+  ['What if it rains?','If rain or another disturbance stops play, upload a short 10–20 second video in My Bookings within {r} hours. After the admin checks it you get a free make-up slot of your choice.'],
+  ['Do make-up slots expire?','Yes, after {d} days. Plan ahead and use them in time.'],
+  ['Is it safe?','You play at your own risk; a helmet, pads and gloves are recommended. No fights, abuse, alcohol, smoking or betting. Any damage to the net or equipment must be paid for by the player or group.'],
+  ['Will I get reminders?','Yes, if you turn on notifications: a reminder before your slot, approvals, offers and short fitness messages.']
+ ],
+ te:[
+  ['ఎలా బుక్ చేయాలి?','మొబైల్, ఇమెయిల్‌తో ఒక్కసారి నమోదు (OTP). బుక్‌లో తేదీ, గంట ఎంచుకుని, స్నేహితులు లేదా అతిథులను చేర్చి, మొత్తం చూసి నిర్ధారించండి. WhatsApp లో పంచుకోండి.'],
+  ['ఒక గంటలో ఎంత మంది ఆడవచ్చు?','ప్రామాణికం 4 మంది. {m} మంది వరకు రావచ్చు, కానీ 4వ ఆటగాడి తర్వాత ప్రతి ఒక్కరికి 50% అదనం — సాధారణ, వారాంతపు, ఆఫర్ ధరలన్నింటిపై. నిర్ధారించే ముందు యాప్ ఖచ్చితమైన ఖర్చు చూపిస్తుంది.'],
+  ['సాధారణ ధరకు 4 మందే ఎందుకు?','4 మంది ఉంటే ప్రతి గంటలో ప్రతి ఒక్కరికీ కనీసం 15 నిమిషాల బ్యాటింగ్, 15 నిమిషాల బౌలింగ్ లభిస్తుంది. తక్కువ మంది అంటే నాణ్యమైన ప్రాక్టీస్, నెట్లకు తక్కువ నష్టం, మీ డబ్బుకు మంచి విలువ.'],
+  ['ధరలు ఎంత?','సోమ–శుక్ర ఒక్కొక్కరికి గంటకు ₹{w}. శని, ఆది, తెలంగాణ సెలవులు మరియు సెలవు తర్వాతి రోజు ఒక్కొక్కరికి ₹{pk}. ప్రారంభ ఆఫర్‌లు హోమ్ స్క్రీన్‌లో కనిపిస్తాయి.'],
+  ['గ్రూప్ మొత్తం ఒక్కరే చెల్లించవచ్చా?','అవును. స్నేహితులను మొబైల్ నంబర్‌తో (నమోదై ఉండాలి) లేదా అతిథులను పేరుతో చేర్చండి. ఎవరైనా UPI లేదా నగదుతో మొత్తం చెల్లించవచ్చు. అతిథులను చేర్చినవారు వారు నియమాలు పాటించేలా బాధ్యత వహించాలి.'],
+  ['బుక్ చేసిన తర్వాత ఇంకా ఆటగాళ్లను చేర్చవచ్చా?','అవును. స్లాట్ మొదలయ్యే ముందు నా బుకింగ్‌లలో “+ ఆటగాళ్లను చేర్చు” నొక్కండి. అదనపు ఖర్చు నిర్ధారించే ముందు కనిపిస్తుంది.'],
+  ['రాలేకపోతున్నాను. రద్దు లేదా వాయిదా చేయవచ్చా?','దయచేసి 4–5 గంటల ముందే చెప్పండి. స్లాట్‌కు {c} గంటల ముందు వరకు యాప్‌లో రద్దు/వాయిదా చేయవచ్చు. ఇప్పటికే చెల్లించి ఉంటే, ఆ మొత్తం మేకప్ స్లాట్‌గా మారుతుంది — వచ్చే వారం లేదా వచ్చే నెల ({d} రోజుల లోపు) ఏదైనా ఖాళీ స్లాట్ బుక్ చేయండి. డబ్బు తిరిగి ఇవ్వబడదు.'],
+  ['రాకుండా, రద్దు చేయకుండా ఉంటే?','సమయానికి రద్దు చేయకుండా, ఆడకుండా ఉన్న నిర్ధారిత స్లాట్ గడువు ముగుస్తుంది. డబ్బు తిరిగి ఇవ్వబడదు, చెల్లించాల్సింది చెల్లించాల్సిందే. కాబట్టి సమయానికి వాడుకోండి లేదా వాయిదా వేయండి.'],
+  ['వర్షం పడితే?','వర్షం లేదా అంతరాయం వల్ల ఆట ఆగితే, {r} గంటల లోపు నా బుకింగ్‌లలో 10–20 సెకన్ల వీడియో అప్‌లోడ్ చేయండి. అడ్మిన్ పరిశీలించాక మీకు నచ్చిన ఉచిత మేకప్ స్లాట్ లభిస్తుంది.'],
+  ['మేకప్ స్లాట్‌లకు గడువు ఉందా?','అవును, {d} రోజులు. ముందుగా ప్లాన్ చేసి సమయానికి వాడుకోండి.'],
+  ['సురక్షితమేనా?','మీ స్వంత బాధ్యతతో ఆడతారు; హెల్మెట్, ప్యాడ్స్, గ్లవ్స్ సిఫార్సు. గొడవలు, తిట్లు, మద్యం, పొగ, బెట్టింగ్ నిషేధం. నెట్ లేదా సామగ్రికి నష్టం జరిగితే ఆటగాడు/గ్రూప్ చెల్లించాలి.'],
+  ['రిమైండర్‌లు వస్తాయా?','అవును, నోటిఫికేషన్‌లు ఆన్ చేస్తే: స్లాట్ ముందు రిమైండర్, ఆమోదాలు, ఆఫర్‌లు, చిన్న ఫిట్‌నెస్ సందేశాలు.']
+ ]
+};
+function faqHtml(){
+  var v={m:CFG.max,w:CFG.priceWeekday,pk:CFG.pricePeak,c:CFG.cancelHours,d:CFG.creditDays,r:CFG.claimHours};
+  return '<div class="card"><h2>❓ '+t('faqTitle')+'</h2>'+FAQ[LANG].map(function(q){
+    var a=q[1].replace(/\{(\w+)\}/g,function(_,k){return v[k]});
+    return '<details style="border-bottom:1px solid var(--line);padding:10px 0"><summary style="font-weight:700;cursor:pointer;list-style-position:outside">'+esc(q[0])+'</summary><p style="margin:8px 0 2px;line-height:1.6">'+esc(a)+'</p></details>';
+  }).join('')+'</div>';
+}
+var C = self.CN_CONFIG || {};
+var ADMIN_APP = !!window.ADMIN_APP;
+var PARAMS = Object.fromEntries(new URLSearchParams(location.search));
+var LANG = lsGet('lang') || (window.ADMIN_APP?'en':'te');
+var TOKEN = lsGet('tok') || '';
+var ADMIN = lsGet('atok') || '';
+var CFG = null, ME = null, CUR = {view:'home', date:null, creditId:null, creditLabel:''}, quoteTimer = null, DEFER_INSTALL = null, SW = null;
+
+function lsGet(k){try{return localStorage.getItem('cn_'+k)}catch(e){return null}}
+function lsSet(k,v){try{v===null?localStorage.removeItem('cn_'+k):localStorage.setItem('cn_'+k,v)}catch(e){}}
+function t(k,vars){var s=(T[LANG][k]!==undefined?T[LANG][k]:T.en[k]);if(s===undefined)s=k;if(vars)Object.keys(vars).forEach(function(x){s=String(s).replace('{'+x+'}',vars[x])});return s}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(m){var x=$('toast');x.textContent=m;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},3500)}
+
+/* ---------- API (Apps Script web app) ---------- */
+function call(action, payload){
+  payload = payload || {}; payload.token = TOKEN; payload.adminToken = ADMIN;
+  return fetch(C.API_URL, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:action, payload:payload})})
+    .then(function(r){ return r.json(); })
+    .catch(function(){ throw new Error(LANG==='te'?'ఇంటర్నెట్ లేదు / సర్వర్ అందుబాటులో లేదు':'No internet / server not reachable'); })
+    .then(function(r){
+      if(r && r.ok) return r.data;
+      var e=(r&&r.error)||'Error';
+      if(e==='LOGIN_REQUIRED'){TOKEN='';ME=null;lsSet('tok',null);}
+      if(e==='ADMIN_LOGIN_REQUIRED'){ADMIN='';lsSet('atok',null);}
+      throw new Error(e);
+    });
+}
+
+/* ---------- time helpers (slots are "HH:MM") ---------- */
+function toMin(s){var p=String(s).split(':');return Number(p[0])*60+Number(p[1]||0)}
+function fromMin(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function fmtT(s){var m=toMin(s),h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+(mm?':'+('0'+mm).slice(-2):'')+(h<12?'AM':'PM')}
+function fmtTTe(s){var m=toMin(s),h=Math.floor(m/60),mm=m%60;var p=h<12?'ఉదయం':(h<16?'మధ్యాహ్నం':(h<19?'సాయంత్రం':'రాత్రి'));return p+' '+((h%12)||12)+(mm?':'+('0'+mm).slice(-2):'')}
+function slotLabel(s){var e=fromMin(toMin(s)+60);if(LANG==='te'){var m=toMin(e),h=Math.floor(m/60),mm=m%60;return fmtTTe(s)+' – '+((h%12)||12)+(mm?':'+('0'+mm).slice(-2):'')}return fmtT(s)+' – '+fmtT(e)}
+var DOW={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],te:['ఆది','సోమ','మంగళ','బుధ','గురు','శుక్ర','శని']};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MON_TE=['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జులై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+function niceDate(d){var p=String(d).split('-');var dw=new Date(d+'T12:00:00Z').getUTCDay();return DOW[LANG][dw]+', '+Number(p[2])+' '+MON[Number(p[1])-1]}
+function md(s){var p=String(s).split('-');return Number(p[1])+' '+(LANG==='te'?MON_TE:MON)[Number(p[0])-1]}
+function roleIcon(r){return r==='BAT'?'🏏':r==='BOWL'?'🎯':'⭐'}
+function roleName(r){return r==='BAT'?t('bat'):r==='BOWL'?t('bowl'):t('both')}
+function seasonLines(){return (CFG.seasons||[]).map(function(s){return md(s.from)+' – '+md(s.to)+': '+(LANG==='te'?fmtTTe(s.open)+' – '+fmtTTe(s.close):fmtT(s.open)+' – '+fmtT(s.close))})}
+
+/* ---------- shell ---------- */
+function applyLang(){
+  document.body.className = LANG==='te'?'te':'';
+  document.documentElement.lang = LANG;
+  $('langBtn').textContent = LANG==='te'?'English':'తెలుగు';
+  if(CFG) $('brand').innerHTML='🏏 '+esc(LANG==='te'?CFG.appNameTe:CFG.appNameEn)+(ADMIN_APP?' <span style="background:#ffb703;color:#222;border-radius:6px;padding:1px 6px;font-size:12px">ADMIN</span>':'')+'<small>'+esc(CFG.village||'')+(ADMIN_APP?'':(ME?' • '+t('hello')+', '+esc(ME.name.split(' ')[0]):' • '+esc(LANG==='te'?CFG.taglineTe:CFG.taglineEn)))+'</small>';
+  if(ADMIN_APP){$('nav').style.display='none';document.body.style.paddingBottom='10px'}
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.getAttribute('data-t'))});
+  $('foot').innerHTML=ADMIN_APP?'':(CFG&&CFG.phone?'📞 '+esc(CFG.phone)+' • ':'')+'<a href="#" onclick="go(\'admin\');return false">'+t('admin')+'</a>'+(ME?' • <a href="#" onclick="logout();return false">'+t('logout')+'</a>':'');
+}
+function toggleLang(){LANG=LANG==='te'?'en':'te';lsSet('lang',LANG);applyLang();go(CUR.view);if(lsGet('fcm'))call('saveToken',{fcmToken:lsGet('fcm'),lang:LANG}).catch(function(){})}
+function go(v){
+  CUR.view=v;clearInterval(quoteTimer);
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  window.scrollTo(0,0);
+  ({home:vHome,book:vBook,my:vMy,rules:vRules,auth:vAuth,admin:vAdmin})[v]();
+}
+function needLogin(next){CUR.after=next;go('auth')}
+function logout(){TOKEN='';ME=null;lsSet('tok',null);applyLang();go('home')}
+function openSheet(h){$('pane').innerHTML=h;$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+
+/* ---------- install + notifications ---------- */
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER_INSTALL=e;if(CUR.view==='home')vHome()});
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+function doInstall(){if(!DEFER_INSTALL)return;DEFER_INSTALL.prompt();DEFER_INSTALL.userChoice.then(function(){DEFER_INSTALL=null;vHome()})}
+function pushReady(){return !!(C.firebase&&C.firebase.apiKey&&window.firebase&&'Notification' in window&&SW)}
+function notifBanner(){
+  if(!pushReady()) return '';
+  if(Notification.permission==='granted'&&lsGet('fcm')) return '';
+  if(Notification.permission==='denied') return '<div class="banner">🔕 '+t('notifBlocked')+'</div>';
+  return '<div class="banner">🔔 <span style="flex:1">'+t('notifOn')+'</span><button class="btn sm" onclick="enableNotif()">'+t('notifBtn')+'</button></div>';
+}
+function installBanner(){
+  if(isStandalone()) return '';
+  if(DEFER_INSTALL) return '<div class="banner">📲 <span style="flex:1">'+t('install')+'</span><button class="btn sm" onclick="doInstall()">'+t('installBtn')+'</button></div>';
+  if(isIOS()) return '<div class="banner">📲 <span style="flex:1">'+t('install')+'<br>'+t('iosInstall')+'</span></div>';
+  return '';
+}
+function enableNotif(admin){
+  if(!pushReady()) return;
+  Notification.requestPermission().then(function(p){
+    if(p!=='granted'){toast(t('notifBlocked'));return}
+    return firebase.messaging().getToken({vapidKey:C.VAPID_KEY,serviceWorkerRegistration:SW}).then(function(tok){
+      lsSet('fcm',tok);return call('saveToken',{fcmToken:tok,lang:LANG}).then(function(){toast(t('notifDone'));if(!admin)go(CUR.view)});
+    });
+  }).catch(function(e){toast(e.message)});
+}
+function initPush(){
+  if(!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register(window.SW_PATH||'firebase-messaging-sw.js',{scope:window.SW_SCOPE||'./'}).then(function(reg){
+    SW=reg;
+    if(C.firebase&&C.firebase.apiKey&&window.firebase){
+      firebase.initializeApp(C.firebase);
+      firebase.messaging().onMessage(function(p){var d=p.data||{};toast((d.title||'')+' — '+(d.body||''));reg.showNotification(d.title||'Cricket Net',{body:d.body||'',icon:'icon-192.png',data:{link:d.link||'./'}})});
+      // refresh token link to the logged-in user
+      if(Notification.permission==='granted') firebase.messaging().getToken({vapidKey:C.VAPID_KEY,serviceWorkerRegistration:reg}).then(function(tok){lsSet('fcm',tok);call('saveToken',{fcmToken:tok,lang:LANG}).catch(function(){})}).catch(function(){});
+    }
+    if(CUR.view==='home') vHome();
+  }).catch(function(){});
+}
+
+/* ---------- HOME ---------- */
+function vHome(){
+  var q=T[LANG].quotes,i=Math.floor(Math.random()*q.length),s=CFG.seasonNow;
+  var td=CFG.days[0];
+  var offersHtml=(CFG.offers||[]).map(function(o){
+    var full=o.spotsLeft===0;
+    return '<div class="card" style="background:linear-gradient(135deg,#ffb703,#ffd166);border:0"><div style="font-size:12px;font-weight:700;letter-spacing:1px">🎉 '+t('offerTitle').toUpperCase()+'</div>'+
+      '<div style="font-size:19px;font-weight:700;margin:4px 0">'+esc(LANG==='te'?o.titleTe:o.titleEn)+'</div>'+
+      (o.pairOnly?'<div style="font-size:30px;font-weight:800;line-height:1.1;margin:6px 0">'+priceHtml(o.pairPrice,o.pairRegular)+' <span style="font-size:15px;font-weight:600">'+t('pairFor2')+'</span></div>'+
+        '<div style="font-size:13px">₹'+(o.pairPrice/2)+' '+t('each')+(o.pairRegularPeak>o.pairPricePeak?' • '+t('weekendToo')+' <s>₹'+o.pairRegularPeak+'</s> ₹'+o.pairPricePeak:'')+'</div>'+
+        (o.maxMembers?'<div style="margin:8px 0 2px;font-weight:700">'+(full?t('offerFull'):'🔥 '+t('spotsLeft',{n:o.spotsLeft,m:o.maxMembers}))+'</div><div class="bar" style="background:rgba(0,0,0,.12)"><i style="width:'+Math.round(o.usedMembers/o.maxMembers*100)+'%;background:#0b6b3a"></i></div>':''):'')+
+      '<div>'+esc(LANG==='te'?o.bodyTe:o.bodyEn)+'</div>'+
+      '<div class="mut" style="color:#5a4300;margin-top:6px">'+t('offerTill')+' '+niceDate(o.end)+'</div><button class="btn block" style="margin-top:10px" onclick="go(\'book\')">'+(o.pairOnly&&!full?'👥 '+t('bookFriend'):'🏏 '+t('bookNow'))+'</button></div>';
+  }).join('');
+  var revHtml=(CFG.reviews||[]).length?'<div class="card"><h3>⭐ '+t('reviewsTitle')+'</h3>'+CFG.reviews.map(function(r){return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+stars(r.rating)+(r.text?'<div>“'+esc(r.text)+'”</div>':'')+'<div class="mut">— '+esc(r.name)+', '+esc(r.village)+'</div></div>'}).join('')+'</div>':'';
+  $('view').innerHTML=installBanner()+notifBanner()+offersHtml+
+   '<div class="card hero"><div class="ball"></div><div class="mut" style="color:#d9f3e4">'+t('heroSub')+'</div>'+
+   '<div class="q" id="quote">“'+esc(q[i])+'”</div>'+
+   '<button class="btn y block" onclick="go(\'book\')">🏏 '+t('bookNow')+'</button>'+
+   (CFG.locationUrl?'<a class="btn sec block" style="margin-top:8px;background:rgba(255,255,255,.2);color:#fff" target="_blank" href="'+esc(CFG.locationUrl)+'">📍 '+t('directions')+(CFG.locationText?' — '+esc(CFG.locationText):'')+'</a>':'')+
+   '<div class="season">⏰ '+t('season')+': '+(LANG==='te'?fmtTTe(s.open)+' – '+fmtTTe(s.close):fmtT(s.open)+' – '+fmtT(s.close))+'</div></div>'+
+   '<div class="card"><div class="prices"><div class="price"><span class="mut">'+t('weekday')+'</span><b>₹'+CFG.priceWeekday+'</b><span class="mut">'+t('perHead')+'</span></div>'+
+   '<div class="price pk"><span class="mut">'+t('peak')+'</span><b>₹'+CFG.pricePeak+'</b><span class="mut">'+t('perHead')+'</span></div></div>'+
+   '<div class="mut" style="margin-top:10px;line-height:1.7">⏰ '+seasonLines().join('<br>⏰ ')+'<br>👥 '+t('best')+' '+CFG.standard+' '+t('playersShort')+' • max '+CFG.max+' (+'+CFG.extraPct+'% '+(LANG==='te'?'4 తర్వాత':'after 4')+')</div></div>'+
+   (td.regular?'<div class="banner">🎉 <span style="flex:1"><b>'+t('today')+': '+priceHtml(td.price,td.regular)+'</b> '+t('perHead')+'</span></div>':'')+
+   '<div class="card"><h3>'+t('how')+'</h3><ol class="steps"><li>'+t('s1')+'</li><li>'+t('s2')+'</li><li>'+t('s3')+'</li><li>'+t('s4')+'</li></ol></div>'+
+   '<div class="card" style="background:#e7f5ec;border-color:#bfe3cc"><h3>🏏 '+t('whyTitle')+'</h3><p style="margin:0 0 10px;line-height:1.6">'+esc(t('whyText',{m:CFG.max}))+'</p><button class="btn sm sec" onclick="go(\'rules\')">❓ '+t('faqTitle')+'</button></div>'+
+   revHtml+'<div class="card"><h3>💪 '+t('why')+'</h3><ul style="margin:0;padding-left:20px;line-height:1.7">'+T[LANG].whyList.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+   ((CFG.phone||CFG.email)?'<div class="card"><h3>'+t('contact')+'</h3>'+(CFG.phone?'<a class="btn wa sm" href="https://wa.me/91'+esc(CFG.phone.replace(/\D/g,'').slice(-10))+'" target="_blank">WhatsApp '+esc(CFG.phone)+'</a> ':'')+(CFG.email?'<span class="mut">'+esc(CFG.email)+'</span>':'')+'</div>':'');
+  quoteTimer=setInterval(function(){i=(i+1)%q.length;var el=$('quote');if(el)el.textContent='“'+q[i]+'”'},5000);
+}
+
+/* ---------- AUTH ---------- */
+var AUTH={tab:'login'};
+function vAuth(){
+  var tm=CFG.terms,list=(LANG==='te'?tm.te:tm.en);
+  var h='<div class="card"><div class="tabs"><button class="'+(AUTH.tab==='login'?'on':'')+'" onclick="AUTH.tab=\'login\';vAuth()">'+t('login')+'</button><button class="'+(AUTH.tab==='reg'?'on':'')+'" onclick="AUTH.tab=\'reg\';vAuth()">'+t('register')+'</button></div>';
+  if(AUTH.tab==='login'){
+    h+='<label>'+t('loginWith')+'</label><input id="lg" inputmode="email" value="'+esc(AUTH.lg||'')+'">'+
+       '<button class="btn block" id="lgBtn" onclick="doLoginOtp()">'+t('sendOtp')+'</button>'+
+       '<div id="lgOtp" style="display:none;margin-top:12px"><div class="mut" id="lgHint"></div><label>'+t('otp')+'</label><input id="lgCode" inputmode="numeric" maxlength="6">'+
+       '<button class="btn block" onclick="doLogin()">'+t('verify')+'</button></div>';
+  }else{
+    h+='<label>'+t('name')+' *</label><input id="rName"><label>'+t('father')+' *</label><input id="rFather">'+
+       '<label>'+t('mobile')+' *</label><input id="rMobile" inputmode="numeric" maxlength="10"><label>'+t('email')+' *</label><input id="rEmail" inputmode="email">'+
+       '<label>'+t('village')+' *</label><input id="rVillage" value="'+esc(CFG.village||'')+'"><label>'+t('address')+'</label><input id="rAddr">'+
+       '<h3 style="margin-top:6px">📜 '+t('termsTitle')+' <span class="mut">('+esc(tm.version)+')</span></h3>'+
+       '<ol class="terms">'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+       '<label class="row" style="margin:10px 0;font-weight:400"><input type="checkbox" id="rMinor" style="width:auto;flex:0"> <span>'+t('minor')+'</span></label>'+
+       '<label class="row" style="margin:10px 0"><input type="checkbox" id="rAccept" style="width:auto;flex:0"> <span>'+t('accept')+'</span></label>'+
+       '<button class="btn block" onclick="doRegOtp()">'+t('sendOtp')+'</button>'+
+       '<div id="rOtp" style="display:none;margin-top:12px"><div class="mut" id="rHint"></div><label>'+t('otp')+'</label><input id="rCode" inputmode="numeric" maxlength="6">'+
+       '<button class="btn block" onclick="doRegister()">'+t('registerBtn')+'</button></div>';
+  }
+  $('view').innerHTML=h+'</div>';
+}
+function regData(){return{name:$('rName').value.trim(),fatherName:$('rFather').value.trim(),mobile:$('rMobile').value.trim(),email:$('rEmail').value.trim(),village:$('rVillage').value.trim(),address:$('rAddr').value.trim(),minor:$('rMinor').checked,acceptTerms:$('rAccept').checked,lang:LANG}}
+function doRegOtp(){
+  var d=regData();
+  if(!d.name||!d.fatherName||!d.village||!d.email||d.mobile.replace(/\D/g,'').length!==10)return toast(LANG==='te'?'* ఉన్నవన్నీ సరిగ్గా నింపండి':'Please fill all * fields correctly');
+  if(!d.acceptTerms)return toast(LANG==='te'?'నిబంధనలు అంగీకరించండి':'Please accept the terms');
+  call('sendRegisterOtp',{email:d.email,mobile:d.mobile}).then(function(r){$('rOtp').style.display='block';$('rHint').textContent=r.exempt?'(OTP not needed)':t('otpSentTo')+' '+d.email}).catch(function(e){toast(e.message)});
+}
+function doRegister(){var d=regData();d.otp=$('rCode').value.trim();call('register',d).then(afterLogin).catch(function(e){toast(e.message)})}
+function doLoginOtp(){
+  AUTH.lg=$('lg').value.trim();if(!AUTH.lg)return;$('lgBtn').disabled=true;
+  call('loginOtp',{login:AUTH.lg}).then(function(r){$('lgOtp').style.display='block';$('lgHint').textContent=r.exempt?'(OTP not needed)':t('otpSentTo')+' '+r.emailHint;$('lgBtn').disabled=false}).catch(function(e){$('lgBtn').disabled=false;toast(e.message)});
+}
+function doLogin(){call('login',{login:AUTH.lg,otp:$('lgCode').value.trim()}).then(afterLogin).catch(function(e){toast(e.message)})}
+function afterLogin(r){
+  TOKEN=r.token;lsSet('tok',TOKEN);ME=r.user;applyLang();toast('✅');
+  if(lsGet('fcm'))call('saveToken',{fcmToken:lsGet('fcm'),lang:LANG}).catch(function(){});
+  var n=CUR.after;CUR.after=null;
+  if(n&&n.req)return showRequest(n.req);
+  if(n&&n.slot){CUR.date=n.slot.date;go('book');return setTimeout(function(){openBook(n.slot.time)},800)}
+  go(n&&n.view||'book');
+}
+
+/* ---------- BOOK ---------- */
+var DAY=null,PICK={role:'BOTH'};
+function vBook(){
+  if(!CUR.date)CUR.date=CFG.days[0].date;
+  var h=(CUR.creditId?'<div class="banner credit">🎟️ <span style="flex:1"><b>'+t('usingMakeup')+'</b><br>'+esc(CUR.creditLabel)+'</span><button class="btn sm sec" onclick="CUR.creditId=null;vBook()">'+t('cancelMakeup')+'</button></div>':'')+
+   '<div class="days">'+CFG.days.map(function(d,i){
+    var lbl=i===0?t('today'):i===1?t('tomorrow'):DOW[LANG][d.dow];
+    return '<div class="day '+(d.peak?'pk ':'')+(d.date===CUR.date?'on':'')+'" onclick="CUR.date=\''+d.date+'\';vBook()"><div class="d1">'+lbl+'</div><div class="d2">'+Number(d.date.slice(8))+' '+MON[Number(d.date.slice(5,7))-1]+'</div>'+'<div class="d3">'+(CUR.creditId?t('free0'):priceHtml(d.price,d.regular))+'</div></div>';
+  }).join('')+'</div><div class="card" id="slots"><div class="loader">'+t('loading')+'</div></div>';
+  $('view').innerHTML=h;loadDay();
+}
+function loadDay(){
+  call('getDay',{date:CUR.date}).then(function(d){
+    DAY=d;
+    var h='<div class="row" style="margin-bottom:4px"><h2 style="margin:0">'+niceDate(d.date)+'</h2><div style="text-align:right;flex:0 0 auto"><b style="font-size:18px;color:'+(d.peak?'#b26b00':'var(--g)')+'">'+(CUR.creditId?t('free0'):priceHtml(d.price,d.regular))+'</b><div class="mut">'+t('perHead')+'</div></div></div>'+
+      (d.pairOffer&&!CUR.creditId?'<div class="banner" style="margin:8px 0">🎉 <span style="flex:1"><b>'+esc(LANG==='te'?d.pairOffer.titleTe:d.pairOffer.titleEn)+'</b><br>'+priceHtml(d.pairOffer.pair,d.pairOffer.regularPair)+' '+t('pairFor2')+(d.pairOffer.maxMembers?' • '+(d.pairOffer.spotsLeft?t('spotsLeft',{n:d.pairOffer.spotsLeft,m:d.pairOffer.maxMembers}):t('offerFull')):'')+'</span></div>':'')+
+      (d.offer&&!CUR.creditId?'<div class="badge" style="background:#ffe7a3;color:#6b4e00;margin:4px 0">🎉 '+esc(LANG==='te'?d.offerTe:d.offer)+'</div><br>':'')+
+      '<div class="mut">⏰ '+t('season')+' '+esc(d.season.name)+': '+slotLabel(d.season.open).split(' – ')[0]+' – '+(LANG==='te'?fmtTTe(d.season.close):fmtT(d.season.close))+'</div>'+
+      (d.reason?'<div class="badge" style="background:#fff4d6;color:#8a5a00;margin-top:4px">'+t('peakDay')+': '+esc(d.reason)+'</div>':'');
+    d.slots.forEach(function(s){
+      var pct=Math.min(100,Math.round(s.count/s.standard*100)),btn,tm="'"+s.time+"'";
+      if(s.myStatus==='CONFIRMED')btn='<button class="btn sm sec" onclick="go(\'my\')">✅ '+t('youIn')+'</button>';
+      else if(s.myStatus==='PENDING')btn='<button class="btn sm sec" onclick="go(\'my\')">⏳ '+t('youPending')+'</button>';
+      else if(s.myStatus==='CREDIT_PENDING')btn='<button class="btn sm y" onclick="go(\'my\')">'+t('youCredit')+'</button>';
+      else if(s.blocked)btn='<button class="btn sm" disabled>'+t('closed')+'</button>';
+      else if(s.past)btn='<button class="btn sm" disabled>'+t('past')+'</button>';
+      else if(s.count>=s.max)btn='<button class="btn sm" disabled>'+t('full')+'</button>';
+      else if(s.count===0)btn='<button class="btn sm" onclick="openBook('+tm+')">'+t('bookSlot')+'</button>';
+      else btn='<button class="btn sm y" onclick="openBook('+tm+')">'+t('join')+'</button>';
+      h+='<div class="slot"><div class="tm">'+slotLabel(s.time)+'</div><div class="mid">'+
+        '<div class="mut">'+s.count+' '+t('playersShort')+' • '+t('best')+' '+s.standard+(s.pendingCount?' • ⏳'+s.pendingCount:'')+(s.blocked?' • '+esc(s.blocked):'')+'</div>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+        (s.members.length?'<div class="chips">'+s.members.map(function(m){return '<span class="chip">'+roleIcon(m.role)+' '+esc(m.name)+'</span>'}).join('')+'</div>':'')+
+        (s.count>0&&s.count<s.min&&!s.past?'<div class="mut" style="color:#b26b00">'+t('needMore',{n:s.min-s.count})+'</div>':'')+
+        '</div><div>'+btn+'</div></div>';
+    });
+    $('slots').innerHTML=h;
+  }).catch(function(e){$('slots').innerHTML='<div class="loader">'+esc(e.message)+'</div>'});
+}
+function openBook(time){
+  if(!TOKEN)return needLogin({slot:{date:CUR.date,time:time}});
+  var s=DAY&&DAY.slots.find(function(x){return x.time===time});if(!s)return;
+  var po=!CUR.creditId&&DAY.pairOffer;
+  DAYSLOT=s;PB={list:[],baseCount:s.count,price:DAY.price,me:true};
+  PICK={role:'BOTH',time:time,pair:!!(po&&po.canUse&&s.count+2<=s.max),prole:'BOTH'};
+  openSheet('<h2>'+niceDate(CUR.date)+' • '+slotLabel(time)+'</h2><div class="mut">'+s.count+' '+t('playersShort')+' • '+t('best')+' '+s.standard+' • max '+s.max+'</div>'+
+    (s.members.length?'<div class="chips" style="margin:6px 0">'+s.members.map(function(m){return '<span class="chip">'+roleIcon(m.role)+' '+esc(m.name)+' ('+esc(m.village)+')</span>'}).join('')+'</div>':'')+
+    '<label>'+t('chooseRole')+'</label><div class="roles" id="roles">'+['BAT','BOWL','BOTH'].map(function(r){return '<button data-r="'+r+'" class="'+(r==='BOTH'?'on':'')+'" onclick="pickRole(\''+r+'\')"><span>'+roleIcon(r)+'</span>'+roleName(r)+'</button>'}).join('')+'</div>'+
+    (po?'<div class="tabs" style="margin-top:4px">'+(po.canUse&&s.count+2<=s.max?'<button id="mPair" class="'+(PICK.pair?'on':'')+'" onclick="setPair(true)">'+t('bookPair')+'</button>':'')+'<button id="mSolo" class="'+(PICK.pair?'':'on')+'" onclick="setPair(false)">'+t('bookSolo')+'</button></div>'+
+       (!po.canUse?'<p class="mut">'+(po.spotsLeft===0?t('offerGone'):t('offerUsed'))+'</p>':''):'')+
+    '<div id="pairBox" style="display:'+(PICK.pair?'block':'none')+'"><label>'+t('friendMobile')+'</label><input id="fMob" inputmode="numeric" maxlength="10">'+
+      '<label>'+t('friendRole')+'</label><div class="roles" id="proles">'+['BAT','BOWL','BOTH'].map(function(r){return '<button data-r="'+r+'" class="'+(r==='BOTH'?'on':'')+'" onclick="pickPRole(\''+r+'\')"><span>'+roleIcon(r)+'</span>'+roleName(r)+'</button>'}).join('')+'</div>'+
+      (po?'<div class="row" style="margin:6px 0"><span>'+t('price')+'</span><b style="text-align:right;font-size:20px">'+priceHtml(po.pair,po.regularPair)+' <span style="font-size:13px">'+t('pairFor2')+'</span></b></div><p class="mut">'+t('pairNote',{p:po.pair})+'</p>':'')+'</div>'+
+    '<div id="soloBox" style="display:'+(PICK.pair?'none':'block')+'"><div id="pb">'+pbHtml()+'</div>'+(CUR.creditId?'<p class="mut">🎟️ '+t('usingCredits')+'</p>':'')+
+    '<label>'+t('note')+'</label><input id="bNote" maxlength="200"></div>'+
+    (s.count>0?'<p class="mut">ℹ️ '+t('requestedHelp')+'</p>':'')+
+    '<button class="btn block" id="bGo" onclick="doBook()">'+(s.count>0?t('join'):t('confirm'))+'</button>'+
+    '<button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+}
+function inviteSheet(fm){
+  var msg=(LANG==='te'?'🏏 మల్లెపు క్రికెట్ నెట్స్: ఈ లింక్‌లో నమోదు చేసుకో, కలిసి ఆడదాం: ':'🏏 Mallepu Cricket Nets: register here so we can play together: ')+CFG.url;
+  openSheet('<h2>👥</h2><p>'+t('partnerNotReg')+'</p><p class="mut">'+esc(fm)+'</p><a class="btn wa block" target="_blank" href="https://wa.me/91'+esc(fm)+'?text='+encodeURIComponent(msg)+'">📲 '+t('inviteFriend')+'</a><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+}
+function setPair(on){PICK.pair=on;$('pairBox').style.display=on?'block':'none';$('soloBox').style.display=on?'none':'block';if($('mPair'))$('mPair').classList.toggle('on',on);$('mSolo').classList.toggle('on',!on)}
+function pickPRole(r){PICK.prole=r;document.querySelectorAll('#proles button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-r')===r)})}
+function pickRole(r){PICK.role=r;document.querySelectorAll('#roles button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-r')===r)})}
+function doBook(){
+  if(PICK.pair){
+    var fm=($('fMob').value||'').replace(/\D/g,'');if(fm.length!==10)return toast(t('friendMobile'));
+    $('bGo').disabled=true;
+    return call('bookPair',{date:CUR.date,time:PICK.time,role:PICK.role,partnerMobile:fm,partnerRole:PICK.prole}).then(function(r){
+      var b=r.booking;
+      openSheet('<h2>'+(r.needsApproval?t('requested'):t('booked'))+'</h2><p>'+niceDate(b.date)+' • '+slotLabel(b.time)+'<br>👥 '+esc(ME?ME.name:'')+' + '+esc(r.partner.name)+'</p>'+
+        '<p class="mut">'+(r.needsApproval?t('requestedHelp'):t('pairNote',{p:r.pairPrice}))+'</p>'+
+        '<a class="btn wa block" target="_blank" href="https://wa.me/?text='+encodeURIComponent(r.shareText)+'">📲 '+t('shareWa')+'</a>'+
+        (CFG.upi&&!r.needsApproval?'<a class="btn y block" style="margin-top:8px" href="'+upiLink(r.pairPrice,b.date+' '+fmtT(b.time)+' pair')+'">💳 '+t('payUpi',{p:r.pairPrice})+'</a>':'')+
+        dirBtn()+'<button class="btn sec block" style="margin-top:8px" onclick="closeSheet();vBook()">'+t('ok')+'</button>');
+    }).catch(function(e){
+      $('bGo').disabled=false;
+      if(e.message==='TERMS_REQUIRED')return reacceptTerms();
+      if(e.message==='PARTNER_NOT_REGISTERED'){return inviteSheet(fm);
+        var msg=(LANG==='te'?'🏏 మల్లెపు క్రికెట్ నెట్స్ ప్రారంభ ఆఫర్: ఇద్దరికి ₹100! ఈ లింక్‌లో నమోదు చేసుకో, కలిసి ఆడదాం: ':'🏏 Mallepu Cricket Nets launch offer: 2 players for ₹100! Register here so we can play together: ')+CFG.url;
+        openSheet('<h2>👥</h2><p>'+t('partnerNotReg')+'</p><a class="btn wa block" target="_blank" href="https://wa.me/91'+fm+'?text='+encodeURIComponent(msg)+'">📲 '+t('inviteFriend')+'</a><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+        return;
+      }
+      toast(e.message);
+    });
+  }
+  var pl=pbPayload();
+  if(pl.friends.some(function(f){return f.mobile.length!==10}))return toast(t('friendPh'));
+  if(pl.friends.length||pl.guests.length){
+    $('bGo').disabled=true;
+    return call('bookGroup',{date:CUR.date,time:PICK.time,role:PICK.role,friends:pl.friends,guests:pl.guests,useCredits:!!CUR.creditId,note:$('bNote').value}).then(function(r){
+      var b=r.booking;CUR.creditId=null;
+      openSheet('<h2>'+(r.needsApproval?t('requested'):t('booked'))+'</h2><p>'+niceDate(b.date)+' • '+slotLabel(b.time)+'</p>'+
+        '<div class="rot">'+r.rows.map(function(x){return '<div class="row" style="border:0"><span>'+(x.guest?'👤 ':'🧢 ')+esc(x.name)+'</span><b style="text-align:right">'+(x.makeup?'🎟️':'₹'+x.price)+'</b></div>'}).join('')+'<div class="row" style="border:0;font-size:17px"><span>'+t('totalCost')+'</span><b style="text-align:right">₹'+r.total+'</b></div></div>'+
+        '<p class="mut">'+(r.needsApproval?t('requestedHelp'):t('payAll'))+'</p>'+
+        '<a class="btn wa block" target="_blank" href="https://wa.me/?text='+encodeURIComponent(r.shareText)+'">📲 '+t('shareWa')+'</a>'+
+        (CFG.upi&&!r.needsApproval&&r.total>0?'<a class="btn y block" style="margin-top:8px" href="'+upiLink(r.total,b.date+' '+fmtT(b.time)+' group')+'">💳 '+t('payUpi',{p:r.total})+'</a>':'')+
+        dirBtn()+'<button class="btn sec block" style="margin-top:8px" onclick="closeSheet();vBook()">'+t('ok')+'</button>');
+    }).catch(function(e){$('bGo').disabled=false;if(e.message==='TERMS_REQUIRED')return reacceptTerms();if(/^PARTNER_NOT_REGISTERED/.test(e.message))return inviteSheet(e.message.split(':')[1]);toast(e.message)});
+  }
+  $('bGo').disabled=true;
+  call('book',{date:CUR.date,time:PICK.time,role:PICK.role,note:$('bNote').value,creditId:CUR.creditId||''}).then(function(r){
+    var b=r.booking;CUR.creditId=null;
+    openSheet('<h2>'+(r.needsApproval?t('requested'):t('booked'))+'</h2><p>'+niceDate(b.date)+' • '+slotLabel(b.time)+'</p>'+
+      '<p class="mut">'+(r.needsApproval?t('requestedHelp'):t('bookedHelp',{m:CFG.max}))+'</p>'+
+      '<a class="btn wa block" target="_blank" href="https://wa.me/?text='+encodeURIComponent(r.shareText)+'">📲 '+t('shareWa')+'</a>'+
+      (CFG.upi&&!r.needsApproval&&Number(b.price)>0?'<a class="btn y block" style="margin-top:8px" href="'+upiLink(b.price,b.date+' '+fmtT(b.time))+'">💳 '+t('payUpi',{p:b.price})+'</a><p class="mut" style="text-align:center">UPI: '+esc(CFG.upi)+'</p>':'')+
+      dirBtn()+'<button class="btn sec block" style="margin-top:8px" onclick="closeSheet();vBook()">'+t('ok')+'</button>');
+  }).catch(function(e){$('bGo').disabled=false;if(e.message==='TERMS_REQUIRED')return reacceptTerms();toast(e.message)});
+}
+var PB={list:[],baseCount:0,price:0,me:true};
+function posP(pos){return pos>CFG.standard?Math.round(PB.price*(1+CFG.extraPct/100)):PB.price}
+function pbHtml(){
+  var rows=[],n=0,total=0;
+  if(PB.me){n++;var pr=CUR.creditId?0:posP(PB.baseCount+n);total+=pr;rows.push('<div class="row" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>👤 '+t('you')+'</span><b style="text-align:right">'+(CUR.creditId?'🎟️ '+t('free0'):'₹'+pr+(PB.baseCount+n>CFG.standard?' <span class="mut">(+'+CFG.extraPct+'%)</span>':''))+'</b></div>')}
+  PB.list.forEach(function(it,i){n++;var pos=PB.baseCount+n,pr=posP(pos);total+=pr;
+    rows.push('<div class="row" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span style="flex:2">'+(it.type==='friend'?'📱 ':'👤 ')+'<input value="'+esc(it.v)+'" oninput="PB.list['+i+'].v=this.value" placeholder="'+esc(it.type==='friend'?t('friendPh'):t('guestPh'))+'" '+(it.type==='friend'?'inputmode="numeric" maxlength="10"':'maxlength="40"')+' style="margin:0;padding:8px;width:100%"></span>'+
+      '<b style="text-align:right;flex:0 0 auto;margin-left:8px">₹'+pr+(pos>CFG.standard?' <span class="mut">(+'+CFG.extraPct+'%)</span>':'')+'</b><button class="btn sm warn" style="flex:0 0 auto;margin-left:6px" aria-label="'+t('remove')+'" onclick="PB.list.splice('+i+',1);pbDraw()">✕</button></div>')});
+  var room=DAYSLOT?DAYSLOT.max-DAYSLOT.count-n:99;
+  return '<label>'+t('playersTitle')+' ('+n+')</label>'+rows.join('')+
+    '<div style="display:flex;gap:6px;margin:8px 0">'+(room>0?'<button class="btn sm sec" onclick="PB.list.push({type:\'friend\',v:\'\'});pbDraw()">'+t('addFriend')+'</button><button class="btn sm sec" onclick="PB.list.push({type:\'guest\',v:\'\'});pbDraw()">'+t('addGuest')+'</button>':'')+'</div>'+
+    '<div class="row" style="font-size:18px;margin:6px 0"><span>'+t('totalCost')+'</span><b style="text-align:right;font-size:22px">₹'+total+'</b></div>'+
+    '<p class="mut" style="margin:2px 0">ℹ️ '+t('extraNote',{s:CFG.standard,n:CFG.standard+1,p:CFG.extraPct})+' '+t('payAll')+'</p>';
+}
+function pbDraw(){var el=$('pb');if(el)el.innerHTML=pbHtml()}
+function pbPayload(){
+  var friends=[],guests=[];
+  PB.list.forEach(function(it){var v=String(it.v||'').trim();if(!v)return;if(it.type==='friend')friends.push({mobile:v.replace(/\D/g,'')});else guests.push({name:v})});
+  return {friends:friends,guests:guests};
+}
+var DAYSLOT=null;
+function priceHtml(price,regular){return (regular&&Number(regular)>Number(price)?'<s style="opacity:.6;font-weight:400;font-size:.8em">₹'+regular+'</s> ':'')+'₹'+price}
+function dirBtn(cls){return CFG.locationUrl?'<a class="btn '+(cls||'sec')+' block" style="margin-top:8px" target="_blank" href="'+esc(CFG.locationUrl)+'">📍 '+t('directions')+'</a>':''}
+function stars(n){var h='';for(var i=1;i<=5;i++)h+=i<=n?'★':'☆';return '<span style="color:#f2a900;letter-spacing:1px">'+h+'</span>'}
+function upiLink(a,note){return 'upi://pay?pa='+encodeURIComponent(CFG.upi)+'&pn='+encodeURIComponent(CFG.appNameEn)+'&am='+a+'&cu=INR&tn='+encodeURIComponent('Net '+note)}
+
+var ROT=15;
+function rotationHtml(mates,turn){
+  var bt=mates.filter(function(m){return m.role!=='BOWL'});if(!bt.length)bt=mates.slice();if(!bt.length)return '';
+  var h='<div class="rot"><div class="row" style="border:0"><b>🔄 '+t('rotation')+'</b><span style="text-align:right">'+[10,15].map(function(x){return '<button class="btn sm '+(x===turn?'':'sec')+'" onclick="ROT='+x+';vMy()">'+x+' '+t('min')+'</button>'}).join(' ')+'</span></div>';
+  for(var m=0,i=0;m<60;m+=turn,i++){var b=bt[i%bt.length];h+='<div>'+m+'–'+Math.min(60,m+turn)+' '+t('min')+': 🏏 <b>'+esc(b.name)+'</b> '+t('bats')+' • 🎯 '+t('othersBowl')+'</div>'}
+  return h+'</div>';
+}
+
+/* ---------- MY BOOKINGS ---------- */
+function vMy(){
+  if(!TOKEN)return needLogin({view:'my'});
+  $('view').innerHTML='<div class="loader">'+t('loading')+'</div>';
+  call('myData').then(function(d){
+    ME=d.user;applyLang();if(ME.needsTerms)return reacceptTerms();
+    var up=d.bookings.filter(function(b){return !b.past&&['CONFIRMED','PENDING','CREDIT_PENDING'].indexOf(b.status)>=0}).reverse();
+    var claimable=d.bookings.filter(function(b){return b.canClaim||(b.claim&&b.past&&b.status!=='CANCELLED'&&up.indexOf(b)<0&&b.claim==='PENDING')});
+    var hist=d.bookings.filter(function(b){return up.indexOf(b)<0});
+    var h=notifBanner();
+    if(d.dues>0)h+='<div class="card dues"><div class="row"><div><b>'+t('myDues')+'</b><div style="font-size:24px;font-weight:700;color:var(--r)">₹'+d.dues+'</div></div>'+(CFG.upi?'<a class="btn sm" style="flex:0 0 auto" href="'+upiLink(d.dues,'dues')+'">💳 UPI</a>':'')+'</div></div>';
+    var av=d.credits.filter(function(c){return c.status==='AVAILABLE'||c.status==='PENDING'});
+    if(av.length)h+='<div class="card credit"><h3>🎟️ '+t('makeups')+'</h3>'+av.map(function(c){
+      var lbl=t('makeupFor')+' '+niceDate(c.date)+' '+slotLabel(c.time);
+      return '<div class="slot"><div class="mid"><b>'+esc(lbl)+'</b><div class="mut">'+esc(c.reason)+' • '+t('st_'+c.status)+(c.expiresOn?' • '+t('expires')+' '+niceDate(c.expiresOn):'')+'</div></div>'+
+        (c.status==='AVAILABLE'?'<button class="btn sm" onclick="useCredit(\''+c.id+'\',\''+esc(lbl).replace(/'/g,'')+'\')">'+t('useMakeup')+'</button>':'<span class="badge b-PENDING">⏳</span>')+'</div>';
+    }).join('')+'</div>';
+    if(claimable.length)h+='<div class="card"><h3>🌧️ '+t('rainTitle')+'</h3>'+claimable.map(function(b){
+      return '<div class="slot"><div class="mid"><b>'+niceDate(b.date)+'</b> • '+slotLabel(b.time)+(b.claim?'<div class="mut">'+t('claim_'+b.claim)+'</div>':'')+'</div>'+(b.canClaim?'<button class="btn sm y" onclick="claimFlow(\''+b.id+'\',\''+b.date+'\',\''+b.time+'\')">🌧️ '+t('submit')+'</button>':'')+'</div>';
+    }).join('')+'</div>';
+    if(d.requests.length)h+='<div class="card"><h3>🔔 '+t('approvals')+'</h3>'+d.requests.map(function(r){
+      return '<div class="slot"><div class="mid"><b>'+esc(r.name)+'</b> <span class="mut">s/o '+esc(r.fatherName)+', '+esc(r.village)+'</span><div class="mut">'+niceDate(r.date)+' • '+slotLabel(r.time)+' • '+roleIcon(r.role)+' '+roleName(r.role)+'</div></div>'+
+        '<div style="display:flex;gap:6px"><button class="btn sm" onclick="decide(\''+r.id+'\',true)">'+t('approve')+'</button><button class="btn sm warn" onclick="decide(\''+r.id+'\',false)">✕</button></div></div>';
+    }).join('')+'</div>';
+    h+='<div class="card"><h3>'+t('upcoming')+'</h3>'+(up.length?up.map(function(b){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row"><div><b>'+niceDate(b.date)+'</b> • '+slotLabel(b.time)+'<div class="mut">'+roleIcon(b.role)+' '+roleName(b.role)+' • '+(b.payment==='MAKEUP'?'🎟️ '+t('free0'):'₹'+b.price)+(b.pairWith?' • 👥 '+t('pairWith')+' '+esc(b.pairWith):'')+(b.offer?' • 🎉':'')+'</div></div>'+
+        '<div style="text-align:right;flex:0 0 auto"><span class="badge b-'+b.status+'">'+b.status.replace('_',' ')+'</span><br><span class="badge b-'+b.payment+'">'+b.payment+'</span></div></div>'+
+        (b.status==='CREDIT_PENDING'?'<p class="mut">'+t('creditHelp',{p:b.price})+'</p><button class="btn y block" onclick="creditFlow(\''+b.id+'\','+b.price+')">'+t('acceptCredit')+'</button>':'')+
+        (b.group&&b.group.length>1?'<div class="rot">'+b.group.map(function(x){return '<div class="row" style="border:0"><span>'+(x.guest?'👤 ':'🧢 ')+esc(x.name)+'</span><b style="text-align:right">'+(x.payment==='MAKEUP'?'🎟️':'₹'+x.price)+' <span class="badge b-'+x.payment+'">'+x.payment+'</span></b></div>'}).join('')+'<div class="row" style="border:0"><span>'+t('groupTotal')+'</span><b style="text-align:right">₹'+b.groupTotal+(b.groupDue?' • '+t('groupDue')+' ₹'+b.groupDue:'')+'</b></div></div>':'')+
+        (b.mates.length?'<div class="chips" style="margin-top:6px">'+b.mates.map(function(m){return '<span class="chip">'+roleIcon(m.role)+' '+esc(m.name)+(m.mobile?' <a href="tel:'+esc(m.mobile)+'">📞</a>':'')+'</span>'}).join('')+'</div>':'')+
+        (b.status==='CONFIRMED'&&b.mates.length>1?rotationHtml(b.mates,ROT):'')+
+        '<div style="margin-top:8px;display:flex;gap:6px">'+
+          (CFG.upi&&b.status==='CONFIRMED'&&((b.group&&b.group.length>1&&b.groupDue)||(!(b.group&&b.group.length>1)&&b.payment==='UNPAID'))?'<a class="btn sm" href="'+upiLink(b.group&&b.group.length>1?b.groupDue:b.price,b.date+' '+fmtT(b.time))+'">💳 ₹'+(b.group&&b.group.length>1?b.groupDue:b.price)+'</a>':'')+
+          (b.isBooker&&['CONFIRMED','PENDING'].indexOf(b.status)>=0?'<button class="btn sm sec" onclick="addPlayersFlow(\''+b.id+'\',\''+b.date+'\',\''+b.time+'\')">'+t('addPlayers')+'</button>':'')+
+          '<a class="btn sm wa" target="_blank" href="https://wa.me/?text='+encodeURIComponent('🏏 '+niceDate(b.date)+' '+slotLabel(b.time)+' — '+CFG.url+'?d='+b.date+'&t='+b.time)+'">📲</a>'+
+          (CFG.locationUrl?'<a class="btn sm sec" target="_blank" href="'+esc(CFG.locationUrl)+'">📍</a>':'')+
+          (b.status!=='CREDIT_PENDING'?'<button class="btn sm warn" onclick="cancelB(\''+b.id+'\')">'+t('cancelPostpone')+'</button>':'')+
+        '</div></div>';
+    }).join(''):'<p class="mut">'+t('noBookings')+'</p><button class="btn block" onclick="go(\'book\')">'+t('bookNow')+'</button>')+'</div>';
+    var rv=d.bookings.filter(function(b){return b.canReview}).slice(0,1);
+    if(rv.length)h+='<div class="card" style="background:#fffbea;border-color:#ffe08a"><div class="row"><div><b>⭐ '+t('expTitle')+'</b><div class="mut">'+niceDate(rv[0].date)+' • '+slotLabel(rv[0].time)+'</div></div><button class="btn sm y" style="flex:0 0 auto" onclick="reviewFlow(\''+rv[0].id+'\')">'+t('shareExp')+'</button></div></div>';
+    if(hist.length)h+='<div class="card"><h3>'+t('history')+'</h3><table>'+hist.map(function(b){
+      return '<tr><td>'+niceDate(b.date)+'<br><span class="mut">'+slotLabel(b.time)+'</span></td><td>'+(b.payment==='MAKEUP'?'🎟️':'₹'+b.price)+'</td><td><span class="badge b-'+b.status+'">'+b.status.replace('_',' ')+'</span>'+(b.claim?'<br><span class="mut">'+t('claim_'+b.claim)+'</span>':'')+'</td><td><span class="badge b-'+b.payment+'">'+b.payment+'</span></td></tr>';
+    }).join('')+'</table></div>';
+    $('view').innerHTML=h;
+  }).catch(function(e){if(e.message==='LOGIN_REQUIRED')return needLogin({view:'my'});$('view').innerHTML='<div class="loader">'+esc(e.message)+'</div>'});
+}
+var RV={rating:5};
+function reviewFlow(id){
+  RV={rating:5,id:id};
+  openSheet('<h2>⭐ '+t('expTitle')+'</h2><p class="mut">'+t('expHelp')+'</p><div id="rvStars" style="font-size:38px;text-align:center;margin:6px 0 12px;cursor:pointer"></div>'+
+    '<textarea id="rvText" rows="3" maxlength="400" placeholder="'+esc(t('expPh'))+'"></textarea>'+
+    '<button class="btn block" onclick="sendReview()">'+t('submit')+'</button><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+  drawStars();
+}
+function drawStars(){var h='';for(var i=1;i<=5;i++)h+='<span onclick="RV.rating='+i+';drawStars()" style="color:'+(i<=RV.rating?'#f2a900':'#ccc')+'">★</span>';$('rvStars').innerHTML=h}
+function sendReview(){call('addReview',{bookingId:RV.id,rating:RV.rating,text:$('rvText').value}).then(function(){toast(t('expThanks'));closeSheet();vMy()}).catch(function(e){toast(e.message)})}
+function addPlayersFlow(id,date,time){
+  call('getDay',{date:date}).then(function(d){
+    var s=d.slots.find(function(x){return x.time===time});if(!s)return;
+    DAYSLOT=s;PB={list:[{type:'guest',v:''}],baseCount:s.count,price:d.price,me:false};
+    openSheet('<h2>'+t('addPlayersTitle')+'</h2><p>'+niceDate(date)+' • '+slotLabel(time)+' • '+s.count+' '+t('playersShort')+'</p><div id="pb">'+pbHtml()+'</div>'+
+      '<button class="btn block" id="apGo" onclick="doAddPlayers(\''+id+'\')">'+t('addConfirm')+'</button><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+  }).catch(function(e){toast(e.message)});
+}
+function doAddPlayers(id){
+  var pl=pbPayload();if(!pl.friends.length&&!pl.guests.length)return toast(t('guestPh'));
+  if(pl.friends.some(function(f){return f.mobile.length!==10}))return toast(t('friendPh'));
+  $('apGo').disabled=true;
+  call('addPlayers',{bookingId:id,friends:pl.friends,guests:pl.guests}).then(function(r){toast(t('added')+' +₹'+r.addedTotal);closeSheet();vMy()})
+    .catch(function(e){$('apGo').disabled=false;if(/^PARTNER_NOT_REGISTERED/.test(e.message))return inviteSheet(e.message.split(':')[1]);toast(e.message)});
+}
+function useCredit(id,label){CUR.creditId=id;CUR.creditLabel=label;CUR.date=CFG.days[0].date;go('book')}
+function decide(id,ok){call('decide',{bookingId:id,approve:ok}).then(function(){toast('✅');closeSheet();vMy()}).catch(function(e){toast(e.message)})}
+function cancelB(id){if(!confirm(t('postponeQ',{d:CFG.creditDays})))return;call('cancel',{bookingId:id}).then(function(){toast('✅');vMy()}).catch(function(e){toast(e.message)})}
+var CLAIM=null;
+function claimFlow(id,date,time){
+  CLAIM={id:id,reason:'RAIN'};
+  openSheet('<h2>🌧️ '+t('rainTitle')+'</h2><p><b>'+niceDate(date)+' • '+slotLabel(time)+'</b></p><p class="mut">'+t('rainHelp')+'</p>'+
+    '<label>'+t('reason')+'</label><select id="cReason"><option value="RAIN">🌧️ '+t('rain')+'</option><option value="DISTURBANCE">⚡ '+t('disturbance')+'</option></select>'+
+    '<label>'+t('chooseFile')+' (max '+CFG.maxVideoMb+' MB)</label><input type="file" id="cFile" accept="video/*,image/*" capture="environment">'+
+    '<label>'+t('noteOpt')+'</label><input id="cNote" maxlength="300">'+
+    '<div class="prog" id="cProg" style="display:none"><i></i></div><div class="mut" id="cMsg"></div>'+
+    '<button class="btn block" id="cGo" onclick="sendClaim()">'+t('submit')+'</button><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+}
+function sendClaim(){
+  var f=$('cFile').files[0];if(!f)return toast(t('chooseFile'));
+  if(f.size>CFG.maxVideoMb*1024*1024)return toast(t('tooBig'));
+  $('cGo').disabled=true;$('cProg').style.display='block';$('cMsg').textContent=t('uploading');
+  var bar=$('cProg').firstChild,pc=10,timer=setInterval(function(){pc=Math.min(92,pc+4);bar.style.width=pc+'%'},700);
+  var rd=new FileReader();
+  rd.onload=function(){
+    call('claimMakeup',{bookingId:CLAIM.id,reason:$('cReason').value,note:$('cNote').value,fileData:rd.result,mimeType:f.type,fileName:f.name}).then(function(){
+      clearInterval(timer);bar.style.width='100%';toast(t('claimSent'));closeSheet();vMy();
+    }).catch(function(e){clearInterval(timer);$('cGo').disabled=false;$('cMsg').textContent=e.message;toast(e.message)});
+  };
+  rd.readAsDataURL(f);
+}
+function creditFlow(id,price){
+  call('creditOtp').then(function(r){
+    openSheet('<h2>'+t('acceptCredit')+'</h2><p>'+t('creditHelp',{p:price})+'</p><ol class="terms">'+[(LANG==='te'?CFG.terms.te:CFG.terms.en)[6]].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+      (r.exempt?'':'<label>'+t('otp')+'</label><input id="cCode" inputmode="numeric" maxlength="6">')+
+      '<button class="btn block" onclick="call(\'creditConsent\',{bookingId:\''+id+'\',otp:($(\'cCode\')||{}).value}).then(function(){toast(\'✅\');closeSheet();vMy()}).catch(function(e){toast(e.message)})">'+t('verify')+'</button>'+
+      '<button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+  }).catch(function(e){toast(e.message)});
+}
+function reacceptTerms(){
+  call('termsOtp').then(function(r){
+    openSheet('<h2>'+t('reacceptTitle')+'</h2><p class="mut">'+t('reacceptHelp')+'</p><ol class="terms">'+(LANG==='te'?CFG.terms.te:CFG.terms.en).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+      (r.exempt?'':'<label>'+t('otp')+'</label><input id="tCode" inputmode="numeric" maxlength="6">')+
+      '<button class="btn block" onclick="call(\'acceptNewTerms\',{otp:($(\'tCode\')||{}).value}).then(function(){toast(\'✅\');closeSheet();go(\'my\')}).catch(function(e){toast(e.message)})">'+t('accept')+'</button>');
+  }).catch(function(e){toast(e.message)});
+}
+function showRequest(id){
+  if(!TOKEN)return needLogin({req:id});
+  call('getRequest',{bookingId:id}).then(function(r){
+    openSheet('<h2>🔔 '+t('reqTitle')+'</h2><p><b>'+esc(r.name)+'</b> <span class="mut">s/o '+esc(r.fatherName)+', '+esc(r.village)+'</span><br>'+t('wantsJoin')+': <b>'+niceDate(r.date)+' • '+slotLabel(r.time)+'</b><br>'+t('as')+' '+roleIcon(r.role)+' '+roleName(r.role)+'</p>'+
+      (r.canDecide?'<div class="row"><button class="btn" onclick="decide(\''+r.id+'\',true)">✅ '+t('approve')+'</button><button class="btn warn" onclick="decide(\''+r.id+'\',false)">✕ '+t('reject')+'</button></div>':'<p><span class="badge b-'+r.status+'">'+r.status+'</span></p>')+
+      '<button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">'+t('close')+'</button>');
+  }).catch(function(e){toast(e.message)});
+}
+
+/* ---------- RULES ---------- */
+function vRules(){
+  var tm=CFG.terms,a=LANG==='te'?tm.te:tm.en,b=LANG==='te'?tm.en:tm.te;
+  $('view').innerHTML='<div class="card" style="background:#e7f5ec;border-color:#bfe3cc"><h3>🏏 '+t('whyTitle')+'</h3><p style="margin:0;line-height:1.6">'+esc(t('whyText',{m:CFG.max}))+'</p></div>'+faqHtml()+'<div class="card"><h2>📜 '+t('rulesTitle')+'</h2><p><b>'+t('conduct')+'</b></p>'+
+   '<h3>'+(LANG==='te'?'తెలుగు':'English')+'</h3><ol class="terms" style="max-height:none">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+   '<h3 style="margin-top:14px">'+(LANG==='te'?'English':'తెలుగు')+'</h3><ol class="terms" style="max-height:none">'+b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><p class="mut">Version '+esc(tm.version)+'</p></div>';
+}
+
+/* ---------- ADMIN ---------- */
+var AD={tab:'day',date:null,user:null};
+function vAdmin(){
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});
+  if(!ADMIN){
+    $('view').innerHTML=(ADMIN_APP?installBanner():'')+'<div class="card"><h2>🔐 '+t('admin')+'</h2><label>'+t('pin')+'</label><input id="aPin" type="password" inputmode="numeric"><button class="btn block" onclick="call(\'adminLogin\',{pin:$(\'aPin\').value}).then(function(r){ADMIN=r.adminToken;lsSet(\'atok\',ADMIN);vAdmin()}).catch(function(e){toast(e.message)})">'+t('enter')+'</button></div>';
+    return;
+  }
+  if(!AD.date)AD.date=CFG.today;
+  $('view').innerHTML='<div class="tabs" style="flex-wrap:wrap">'+[['day','📅 Day'],['add','➕ Add'],['claims','🌧️ Proofs'],['dues','💰 Dues'],['mkt','🎉 Marketing']].map(function(x){return '<button class="'+(AD.tab===x[0]?'on':'')+'" onclick="AD.tab=\''+x[0]+'\';vAdmin()">'+x[1]+'</button>'}).join('')+'</div>'+
+    (pushReady()&&!(Notification.permission==='granted'&&lsGet('fcm'))?'<div class="banner">🔔 <span style="flex:1">Get alerts for new bookings & proofs on this phone</span><button class="btn sm" onclick="enableNotif(true)">Turn on</button></div>':'')+
+    '<div id="ad"></div><button class="btn sec block" onclick="ADMIN=\'\';lsSet(\'atok\',null);ADMIN_APP?vAdmin():go(\'home\')">Admin logout</button>'+(ADMIN_APP?'<button class="btn sec block" style="margin-top:8px" onclick="toggleLang()">'+(LANG==='te'?'English':'తెలుగు')+'</button>':'');
+  ({day:adDay,add:adAdd,claims:adClaims,dues:adDues,mkt:adMkt})[AD.tab]();
+  if(lsGet('fcm'))call('saveToken',{fcmToken:lsGet('fcm'),lang:LANG}).catch(function(){});
+}
+function adErr(e){toast(e.message);if(e.message==='ADMIN_LOGIN_REQUIRED')vAdmin()}
+function adDay(){
+  $('ad').innerHTML='<div class="card"><input type="date" id="adD" value="'+AD.date+'" onchange="AD.date=this.value;adDay()"><div id="adL" class="loader">…</div></div>';
+  call('adminDay',{date:AD.date}).then(function(d){
+    var h='<div class="row"><b>₹'+d.price.price+'/head '+(d.price.reason?'('+esc(d.price.reason)+')':'')+'<br><span class="mut">'+esc(d.season.name)+' '+fmtT(d.season.open)+'–'+fmtT(d.season.close)+'</span></b><span style="text-align:right">Collected: <b>₹'+d.collected+'</b></span></div>';
+    var byT={};d.list.forEach(function(b){(byT[b.time]=byT[b.time]||[]).push(b)});
+    d.times.forEach(function(tm){
+      var blk=d.blocks.find(function(x){return String(x.time)==='ALL'||x.time===tm}),L=byT[tm]||[],q="'"+tm+"'";
+      h+='<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>'+fmtT(tm)+'</b><span style="text-align:right;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap">'+
+        (L.some(function(b){return b.status==='CONFIRMED'})?'<button class="btn sm y" onclick="adRainOff('+q+')">🌧️ Rain-off</button>':'')+
+        (blk?'<span class="badge b-CANCELLED">CLOSED: '+esc(blk.reason)+'</span> <button class="btn sm sec" onclick="adBlock('+q+',true)">Open</button>':'<button class="btn sm sec" onclick="adBlock('+q+',false)">Close</button>')+'</span></div>'+
+        L.map(function(b){
+          return '<div style="margin:6px 0;padding:8px;background:#f7faf8;border-radius:8px"><b>'+esc(b.name)+'</b> <span class="mut">s/o '+esc(b.fatherName)+' • '+esc(b.village)+'</span><br>'+
+           '<a href="tel:'+esc(b.mobile)+'">'+esc(b.mobile)+'</a> • '+roleIcon(b.role)+' • ₹'+b.price+' • <span class="badge b-'+b.status+'">'+b.status+'</span> <span class="badge b-'+b.payment+'">'+b.payment+(b.payMethod?' '+b.payMethod:'')+'</span>'+(b.addedBy==='ADMIN'?' <span class="mut">(added by admin)</span>':'')+(b.pair?' <span class="badge b-CREDIT">👥 PAIR'+(b.offer?' OFFER':'')+'</span>':'')+(b.claim?' <span class="mut">🌧️ '+b.claim+'</span>':'')+
+           '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
+             (b.payment==='MAKEUP'?'':(b.payment!=='PAID'?'<button class="btn sm" onclick="adPay(\''+b.id+'\',\'PAID\',\'CASH\')">Paid cash</button><button class="btn sm" onclick="adPay(\''+b.id+'\',\'PAID\',\'UPI\')">Paid UPI</button>':'<button class="btn sm sec" onclick="adPay(\''+b.id+'\',\'UNPAID\')">Mark unpaid</button>'))+
+             '<button class="btn sm sec" onclick="adStatus(\''+b.id+'\',\'NO_SHOW\')">No-show</button><button class="btn sm warn" onclick="adStatus(\''+b.id+'\',\'CANCELLED\')">Cancel</button>'+
+           '</div></div>';
+        }).join('')+'</div>';
+    });
+    $('adL').className='';$('adL').innerHTML=h+'<button class="btn sec block" style="margin-top:10px" onclick="adBlock(\'ALL\',false)">Close whole day (rain / repair)</button>';
+  }).catch(adErr);
+}
+function adPay(id,p,m){call('adminSetPayment',{bookingId:id,payment:p,payMethod:m}).then(function(){toast('✅');AD.tab==='dues'?adDues():adDay()}).catch(adErr)}
+function adStatus(id,s){if(!confirm(s+'?'))return;call('adminSetStatus',{bookingId:id,status:s}).then(function(){toast('✅');adDay()}).catch(adErr)}
+function adBlock(tm,remove){var reason=remove?'':prompt('Reason (rain / repair / tournament)','Closed');if(!remove&&reason===null)return;call('adminBlock',{date:AD.date,time:tm,remove:remove,reason:reason}).then(function(){toast('✅');adDay()}).catch(adErr)}
+function adRainOff(tm){if(!confirm('Rain stopped play at '+fmtT(tm)+'? Every confirmed player gets a free make-up slot.'))return;call('adminRainOff',{date:AD.date,time:tm,reason:'RAIN'}).then(function(r){toast('✅ '+r.credits+' make-up slots given');adDay()}).catch(adErr)}
+function adAdd(){
+  $('ad').innerHTML='<div class="card"><h3>Add booking for a player</h3><label>Search player (name / mobile / village)</label><div class="row"><input id="adQ"><button class="btn" style="flex:0 0 auto" onclick="adSearch()">🔍</button></div><div id="adU"></div>'+
+   '<div id="adF" style="display:none"><p>Player: <b id="adName"></b></p><label>Date</label><input type="date" id="adDate" value="'+AD.date+'" onchange="adTimes()"><label>Time</label><select id="adTime"></select>'+
+   '<label>Role</label><select id="adRole"><option value="BOTH">⭐ Both</option><option value="BAT">🏏 Bat</option><option value="BOWL">🎯 Bowl</option></select>'+
+   '<label>Payment</label><select id="adPayM"><option value="CREDIT">Credit — pay later (player accepts with OTP)</option><option value="PAID">Paid now (cash)</option><option value="UNPAID">Unpaid (collect at ground)</option></select>'+
+   '<label>Price override (blank = normal)</label><input id="adPrice" inputmode="numeric"><button class="btn block" onclick="adCreate()">Add booking</button></div><div id="adRes"></div></div>';
+  adTimes();
+}
+function adTimes(){var d=($('adDate')||{}).value||AD.date;call('getDay',{date:d}).then(function(r){var s=$('adTime');if(s)s.innerHTML=r.slots.map(function(x){return '<option value="'+x.time+'">'+fmtT(x.time)+' ('+x.count+'/'+x.max+')'+(x.past?' – past':'')+'</option>'}).join('')}).catch(adErr)}
+function adSearch(){call('adminUsers',{q:$('adQ').value}).then(function(list){
+  $('adU').innerHTML=list.length?list.map(function(u){return '<div class="slot"><div class="mid"><b>'+esc(u.name)+'</b> <span class="mut">s/o '+esc(u.fatherName)+'</span><div class="mut">'+esc(u.mobile)+' • '+esc(u.village)+(u.status==='BLOCKED'?' • BLOCKED':'')+'</div></div><button class="btn sm" onclick="pickUser(\''+u.id+'\',this)" data-n="'+esc(u.name)+'">Select</button></div>'}).join(''):'<p class="mut">No player found — ask them to register first.</p>';
+}).catch(adErr)}
+function pickUser(id,el){AD.user={id:id,name:el.getAttribute('data-n')};$('adName').textContent=AD.user.name;$('adF').style.display='block'}
+function adCreate(){
+  call('adminAddBooking',{userId:AD.user.id,date:$('adDate').value,time:$('adTime').value,role:$('adRole').value,payMode:$('adPayM').value,price:$('adPrice').value}).then(function(r){
+    $('adRes').innerHTML='<p>✅ Added ('+r.booking.status+', '+r.booking.payment+').</p><a class="btn wa block" target="_blank" href="'+r.waLink+'">📲 Send WhatsApp to player</a>';
+  }).catch(adErr);
+}
+function adClaims(){
+  $('ad').innerHTML='<div class="card"><div id="adC" class="loader">…</div></div>';
+  call('adminClaims',{all:AD.allClaims}).then(function(list){
+    $('adC').className='';
+    $('adC').innerHTML='<div class="row"><h3 style="margin:0">Rain / disturbance proofs</h3><label style="text-align:right;font-weight:400"><input type="checkbox" style="width:auto" '+(AD.allClaims?'checked':'')+' onchange="AD.allClaims=this.checked;adClaims()"> show all</label></div>'+
+     (list.length?list.map(function(c){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(c.name)+'</b> <span class="mut">'+esc(c.mobile)+' • '+esc(c.village)+'</span><br>'+c.date+' '+fmtT(c.time)+' • '+esc(c.reason)+' • <span class="badge b-'+(c.status==='APPROVED'?'CONFIRMED':c.status==='PENDING'?'PENDING':'CANCELLED')+'">'+c.status+'</span>'+(c.used?' (used)':'')+
+       (c.note?'<div class="mut">“'+esc(c.note)+'”</div>':'')+
+       (c.proofUrl?'<a class="btn sm sec" style="margin-top:6px" target="_blank" href="'+esc(c.proofUrl)+'">▶️ Watch proof</a> ':'')+
+       (c.status==='PENDING'?'<button class="btn sm" onclick="adClaim(\''+c.id+'\',true)">✅ Approve make-up</button> <button class="btn sm warn" onclick="adClaim(\''+c.id+'\',false)">Reject</button>':'')+'</div>';
+    }).join(''):'<p class="mut">No proofs waiting 🎉</p>');
+  }).catch(adErr);
+}
+function adClaim(id,ok){var note=ok?'':prompt('Reason for rejecting (player will see)','Proof not clear');if(!ok&&note===null)return;call('adminDecideClaim',{creditId:id,approve:ok,note:note}).then(function(){toast('✅');adClaims()}).catch(adErr)}
+function adDues(){
+  $('ad').innerHTML='<div class="card"><div id="adDu" class="loader">…</div></div>';
+  call('adminDues').then(function(d){
+    $('adDu').className='';
+    $('adDu').innerHTML='<h3>Total pending: ₹'+d.grand+'</h3>'+(d.list.length?d.list.map(function(u){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row"><div><b>'+esc(u.name)+'</b> <span class="mut">s/o '+esc(u.fatherName)+', '+esc(u.village)+'</span><div class="mut">'+esc(u.mobile)+'</div></div><b style="text-align:right;color:var(--r)">₹'+u.total+'</b></div>'+
+       u.items.map(function(i){return '<div class="mut" style="margin:4px 0">'+i.date+' '+fmtT(i.time)+' • ₹'+i.price+' • '+i.payment+(i.status==='CREDIT_PENDING'?' • ⏳ waiting player OTP':(i.consentAt?' • ✅ agreed '+esc(i.consentAt.slice(0,16).replace('T',' ')):''))+' <button class="btn sm" onclick="adPay(\''+i.id+'\',\'PAID\',\'CASH\')">Paid</button></div>'}).join('')+
+       '<a class="btn sm wa" target="_blank" href="'+u.waLink+'">📲 Remind on WhatsApp</a></div>';
+    }).join(''):'<p class="mut">No dues 🎉</p>');
+  }).catch(adErr);
+}
+var MK={sub:'offers',edit:null,list:[]};
+function adMkt(){
+  $('ad').innerHTML='<div class="card" id="mkStats"><div class="mut">…</div></div><div class="tabs">'+[['offers','🎉 Offers'],['push','📣 Notify'],['reviews','⭐ Reviews']].map(function(x){return '<button class="'+(MK.sub===x[0]?'on':'')+'" onclick="MK.sub=\''+x[0]+'\';adMkt()">'+x[1]+'</button>'}).join('')+'</div><div id="mk"></div>';
+  call('adminStats').then(function(s){$('mkStats').innerHTML='<div class="row" style="text-align:center"><div><b style="font-size:20px">'+s.players+'</b><div class="mut">players</div></div><div><b style="font-size:20px">'+s.devices+'</b><div class="mut">phones with alerts</div></div><div><b style="font-size:20px">'+s.today+'</b><div class="mut">booked today</div></div><div><b style="font-size:20px">₹'+s.collected30+'</b><div class="mut">paid, 30 days</div></div></div>'}).catch(function(){});
+  ({offers:mkOffers,push:mkPush,reviews:mkReviews})[MK.sub]();
+}
+function mkOffers(){
+  call('adminOffers').then(function(list){
+    var today=CFG.today;MK.list=list;
+    $('mk').innerHTML='<div class="card"><div class="row"><h3 style="margin:0">Offers</h3><button class="btn sm" style="flex:0 0 auto" onclick="MK.edit={};mkForm()">➕ New offer</button></div><div id="mkForm"></div>'+
+      (list.length?list.map(function(o){
+        var live=o.active==='YES'&&o.start<=today&&o.end>=today, up=o.active==='YES'&&o.start>today;
+        return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(o.titleEn)+'</b> <span class="badge '+(live?'b-CONFIRMED':up?'b-PENDING':'b-CANCELLED')+'">'+(live?'LIVE':up?'UPCOMING':(o.active==='YES'?'ENDED':'OFF'))+'</span>'+
+          '<div class="mut">'+esc(o.titleTe)+'</div><div class="mut">'+o.start+' → '+o.end+' • Mon–Fri '+(o.priceWeekday===''?'normal':'₹'+o.priceWeekday)+' • Sat/Sun/holiday '+(o.pricePeak===''?'normal':'₹'+o.pricePeak)+' (per person)</div>'+
+          (o.pairOnly==='YES'?'<div class="mut">👥 Pair booking only'+(o.maxMembers?' • first '+o.maxMembers+' players':'')+(o.perUser?' • '+o.perUser+' use(s) per player':'')+'</div>':'')+
+          '<div><b>Used: '+o.usedMembers+(o.maxMembers?' / '+o.maxMembers:'')+' players</b> <span class="mut">('+o.usedBookings+' bookings)</span></div>'+
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px"><button class="btn sm" onclick="mkPushOffer(\''+o.id+'\')">📣 Push + WhatsApp</button><button class="btn sm sec" onclick="mkEdit(\''+o.id+'\')">Edit</button>'+
+          (o.active==='YES'?'<button class="btn sm warn" onclick="mkToggle(\''+o.id+'\',\'NO\')">Stop</button>':'<button class="btn sm sec" onclick="mkToggle(\''+o.id+'\',\'YES\')">Turn on</button>')+'</div></div>';
+      }).join(''):'<p class="mut">No offers yet.</p>')+'</div>';
+  }).catch(adErr);
+}
+function mkEdit(id){MK.edit=MK.list.find(function(o){return o.id===id})||{};mkForm()}
+function mkToggle(id,a){var o=MK.list.find(function(x){return x.id===id});call('adminSaveOffer',Object.assign({},o,{active:a})).then(function(){toast('✅');refreshCfg();mkOffers()}).catch(adErr)}
+function refreshCfg(){call('getConfig').then(function(c){CFG=c}).catch(function(){})}
+function mkForm(){
+  var o=MK.edit||{},v=function(k,d){return esc(o[k]!==undefined&&o[k]!==''?o[k]:(d||''))};
+  $('mkForm').innerHTML='<div style="background:#f7faf8;border-radius:10px;padding:10px;margin:10px 0">'+
+    '<label>Title (English) *</label><input id="oT" value="'+v('titleEn')+'" placeholder="Launch offer — ₹100 per hour!">'+
+    '<label>Title (Telugu)</label><input id="oTt" value="'+v('titleTe')+'" placeholder="ప్రారంభ ఆఫర్ — గంటకు ₹100!">'+
+    '<label>Message (English)</label><textarea id="oB" rows="2">'+v('bodyEn')+'</textarea>'+
+    '<label>Message (Telugu)</label><textarea id="oBt" rows="2">'+v('bodyTe')+'</textarea>'+
+    '<div class="row"><div><label>Start *</label><input type="date" id="oS" value="'+v('start',CFG.today)+'"></div><div><label>End *</label><input type="date" id="oE" value="'+v('end')+'"></div></div>'+
+    '<div class="row"><div><label>Offer ₹ Mon–Fri</label><input id="oPw" inputmode="numeric" value="'+v('priceWeekday')+'" placeholder="blank = normal"></div><div><label>Offer ₹ Sat/Sun/holiday</label><input id="oPp" inputmode="numeric" value="'+v('pricePeak')+'" placeholder="blank = normal"></div></div>'+
+    '<label class="row" style="margin:6px 0"><input type="checkbox" id="oPair" style="width:auto;flex:0" '+(o.pairOnly==='YES'?'checked':'')+'> <span>👥 Pair booking only (player books for self + 1 friend)</span></label>'+
+    '<div class="row"><div><label>Limit: first N players</label><input id="oMax" inputmode="numeric" value="'+v('maxMembers')+'" placeholder="blank = no limit"></div><div><label>Uses per player</label><input id="oPer" inputmode="numeric" value="'+v('perUser')+'" placeholder="blank = unlimited"></div></div>'+
+    '<p class="mut">Price is per person per hour (₹50 each = ₹100 for 2). The normal price is shown crossed out only where the offer is really cheaper.</p>'+
+    '<button class="btn block" onclick="mkSave()">Save offer</button></div>';
+}
+function mkSave(){
+  var e=MK.edit||{};
+  var p={id:e.id||'',titleEn:$('oT').value.trim(),titleTe:$('oTt').value.trim(),bodyEn:$('oB').value.trim(),bodyTe:$('oBt').value.trim(),start:$('oS').value,end:$('oE').value,priceWeekday:$('oPw').value.trim(),pricePeak:$('oPp').value.trim(),active:e.active||'YES',pairOnly:$('oPair').checked?'YES':'NO',maxMembers:$('oMax').value.trim(),perUser:$('oPer').value.trim()};
+  call('adminSaveOffer',p).then(function(){toast('✅ Saved');MK.edit=null;refreshCfg();mkOffers()}).catch(adErr);
+}
+function mkPushOffer(id){
+  if(!confirm('Send this offer as a notification to every phone?'))return;
+  call('adminPushOffer',{id:id}).then(function(r){
+    openSheet('<h2>📣 Offer sent</h2><p>Notification sent to <b>'+r.sent+'</b> of '+r.devices+' phones.</p><p class="mut">Also share it in WhatsApp groups and your status:</p>'+
+      '<a class="btn wa block" target="_blank" href="https://wa.me/?text='+encodeURIComponent(r.waText)+'">📲 Share on WhatsApp</a><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">Close</button>');
+  }).catch(adErr);
+}
+function mkPush(){
+  $('mk').innerHTML='<div class="card"><h3>📣 Send notification to everyone</h3><p class="mut">Goes to every phone that turned on notifications. Automatic fitness messages also go out daily (MOTIVATION_HOURS in Settings).</p>'+
+   '<label>Title (English)</label><input id="mT" value="🏏 Net open today!"><label>Message (English)</label><textarea id="mB" rows="2">Slots free this evening. Book now and stay fit!</textarea>'+
+   '<label>శీర్షిక (తెలుగు)</label><input id="mTt" value="🏏 ఈరోజు నెట్ ఖాళీగా ఉంది!"><label>సందేశం (తెలుగు)</label><textarea id="mBt" rows="2">సాయంత్రం స్లాట్‌లు ఖాళీగా ఉన్నాయి. ఇప్పుడే బుక్ చేసి ఫిట్‌గా ఉండండి!</textarea>'+
+   '<button class="btn block" onclick="call(\'adminBroadcast\',{title:$(\'mT\').value,body:$(\'mB\').value,titleTe:$(\'mTt\').value,bodyTe:$(\'mBt\').value}).then(function(r){toast(\'Sent to \'+r.sent+\' of \'+r.devices+\' phones\')}).catch(adErr)">Send</button>'+
+   '<a class="btn wa block" style="margin-top:8px" target="_blank" href="https://wa.me/?text='+encodeURIComponent('🏏 '+CFG.appNameEn+', '+CFG.village+'\nBook your practice slot: '+CFG.url+(CFG.locationUrl?'\n📍 '+CFG.locationUrl:''))+'">📲 Share app link on WhatsApp</a></div>';
+}
+function mkReviews(){
+  call('adminReviews').then(function(list){
+    $('mk').innerHTML='<div class="card"><h3>⭐ Player reviews</h3><p class="mut">Only reviews you approve are shown on the home screen.</p>'+(list.length?list.map(function(r){
+      return '<div style="padding:10px 0;border-bottom:1px solid var(--line)">'+stars(r.rating)+' <span class="badge '+(r.status==='APPROVED'?'b-CONFIRMED':r.status==='PENDING'?'b-PENDING':'b-CANCELLED')+'">'+r.status+'</span>'+
+        (r.text?'<div>“'+esc(r.text)+'”</div>':'')+'<div class="mut">'+esc(r.name)+', '+esc(r.village)+' • '+esc(String(r.createdAt).slice(0,10))+'</div>'+
+        '<div style="display:flex;gap:5px;margin-top:6px">'+(r.status!=='APPROVED'?'<button class="btn sm" onclick="mkRev(\''+r.id+'\',\'APPROVED\')">Show in app</button>':'')+(r.status!=='HIDDEN'?'<button class="btn sm sec" onclick="mkRev(\''+r.id+'\',\'HIDDEN\')">Hide</button>':'')+'</div></div>';
+    }).join(''):'<p class="mut">No reviews yet.</p>')+'</div>';
+  }).catch(adErr);
+}
+function mkRev(id,st){call('adminSetReview',{id:id,status:st}).then(function(){toast('✅');refreshCfg();mkReviews()}).catch(adErr)}
+/* ---------- START ---------- */
+function start(){
+  applyLang();
+  if(ADMIN_APP)$('nav').style.display='none';
+  if(!C.API_URL||/PASTE_/.test(C.API_URL)){$('view').innerHTML='<div class="card"><h3>Setup needed</h3><p>Open <b>config.js</b> and paste your Apps Script Web App URL into API_URL.</p></div>';return}
+  call('getConfig').then(function(c){
+    CFG=c;applyLang();
+    var p=PARAMS,boot=function(){
+      if(ADMIN_APP||p.admin)return go('admin');
+      if(p.req){go('my');return showRequest(p.req)}
+      if(p.d){CUR.date=p.d;go('book');if(p.t)setTimeout(function(){openBook(p.t)},900);return}
+      if(p.tab)return go(p.tab);
+      go('home');
+    };
+    if(TOKEN)call('me').then(function(u){ME=u;applyLang();boot()}).catch(function(){boot()});else boot();
+  }).catch(function(e){$('view').innerHTML='<div class="loader">'+esc(e.message||e)+'</div>'});
+}
+</script>
+<script>
+// Firebase SDK loads only if notifications are configured, then the app starts.
+(function(){
+  var fb=(self.CN_CONFIG||{}).firebase||{};
+  function go2(){start();initPush()}
+  if(!fb.apiKey)return go2();
+  var a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+  a.onload=function(){var b=document.createElement('script');b.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js';b.onload=go2;b.onerror=go2;document.head.appendChild(b)};
+  a.onerror=go2;document.head.appendChild(a);
+})();
+</script>
+</body>
+</html>
