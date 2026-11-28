@@ -1,7 +1,7 @@
 /* Service worker: makes the app installable/offline-capable and shows push notifications. */
 importScripts('config.js');
-const CACHE = 'mallepu-nets-v5';
-const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'admin/', 'admin/index.html', 'admin/manifest.json', 'admin/admin-192.png'];
+const CACHE = 'mallepu-nets-v6';
+const SHELL = ['./', 'index.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'admin/', 'admin/index.html', 'admin/manifest.json', 'admin/admin-192.png', 'upi-qr.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
