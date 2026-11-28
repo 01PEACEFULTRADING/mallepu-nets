@@ -769,7 +769,8 @@ var AD={tab:'day',date:null,user:null};
 function vAdmin(){
   document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});
   if(!ADMIN){
-    $('view').innerHTML=(ADMIN_APP?installBanner():'')+'<div class="card"><h2>🔐 '+t('admin')+'</h2><label>'+t('pin')+'</label><input id="aPin" type="password" inputmode="numeric"><button class="btn block" onclick="call(\'adminLogin\',{pin:$(\'aPin\').value}).then(function(r){ADMIN=r.adminToken;lsSet(\'atok\',ADMIN);vAdmin()}).catch(function(e){toast(e.message)})">'+t('enter')+'</button></div>';
+    $('view').innerHTML=(ADMIN_APP?installBanner():'')+'<div class="card"><h2>🔐 '+t('admin')+'</h2><label>'+t('pin')+'</label><input id="aPin" type="password" inputmode="numeric"><button class="btn block" onclick="call(\'adminLogin\',{pin:$(\'aPin\').value}).then(function(r){ADMIN=r.adminToken;lsSet(\'atok\',ADMIN);vAdmin()}).catch(function(e){if(e.message===\'PIN_NOT_SET\'){toast(\'Set your admin PIN first\');return pinFlow()}toast(e.message)})">'+t('enter')+'</button>'+
+      '<button class="btn sec block" style="margin-top:8px" onclick="pinFlow()">🔑 Set / Forgot PIN</button></div>';
     return;
   }
   if(!AD.date)AD.date=CFG.today;
@@ -778,6 +779,17 @@ function vAdmin(){
     '<div id="ad"></div><button class="btn sec block" onclick="ADMIN=\'\';lsSet(\'atok\',null);ADMIN_APP?vAdmin():go(\'home\')">Admin logout</button>'+(ADMIN_APP?'<button class="btn sec block" style="margin-top:8px" onclick="toggleLang()">'+(LANG==='te'?'English':'తెలుగు')+'</button>':'');
   ({day:adDay,add:adAdd,claims:adClaims,dues:adDues,mkt:adMkt})[AD.tab]();
   if(lsGet('fcm'))call('saveToken',{fcmToken:lsGet('fcm'),lang:LANG}).catch(function(){});
+}
+function pinFlow(){
+  call('adminPinOtp').then(function(r){
+    openSheet('<h2>🔑 Set admin PIN</h2><p class="mut">A 6-digit code was sent to <b>'+esc(r.sentTo)+'</b>. Enter it and choose a new PIN (4–8 digits).</p>'+
+      '<label>Code from email</label><input id="pOtp" inputmode="numeric" maxlength="6"><label>New PIN</label><input id="pNew" type="password" inputmode="numeric" maxlength="8"><label>New PIN again</label><input id="pNew2" type="password" inputmode="numeric" maxlength="8">'+
+      '<button class="btn block" onclick="pinSave()">Save PIN</button><button class="btn sec block" style="margin-top:8px" onclick="closeSheet()">Close</button>');
+  }).catch(function(e){toast(e.message)});
+}
+function pinSave(){
+  if($('pNew').value!==$('pNew2').value)return toast('PINs do not match');
+  call('adminSetPin',{otp:$('pOtp').value,newPin:$('pNew').value}).then(function(r){ADMIN=r.adminToken;lsSet('atok',ADMIN);closeSheet();toast('✅ PIN saved');vAdmin()}).catch(function(e){toast(e.message)});
 }
 function adErr(e){toast(e.message);if(e.message==='ADMIN_LOGIN_REQUIRED')vAdmin()}
 function adDay(){

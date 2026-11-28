@@ -919,9 +919,37 @@ function termsOtp(p) { const u = requireUser(p); if (isExempt(u.email)) return {
 /* ============================== ADMIN ============================== */
 
 function adminLogin(p) {
-  if (cfg('ADMIN_PIN') === 'change-me-now') throw new Error('Change ADMIN_PIN in the Settings tab first');
+  if (cfg('ADMIN_PIN') === 'change-me-now') throw new Error('PIN_NOT_SET');
   if (!p.pin || String(p.pin) !== String(cfg('ADMIN_PIN'))) { audit('ADMIN?', 'ADMIN_LOGIN_FAIL', {}); throw new Error('Wrong PIN'); }
   audit('ADMIN', 'ADMIN_LOGIN', {});
+  return { adminToken: makeToken('ADMIN', 30) };
+}
+
+/** Owner sets or resets the admin PIN in the app: OTP goes to ADMIN_EMAIL (never skipped). */
+function adminPinOtp(p) {
+  const to = cleanEmail(cfg('ADMIN_EMAIL'));
+  if (!to) throw new Error('ADMIN_EMAIL is not set in the Settings tab');
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get('rl_adminpin') || 0);
+  if (n >= 5) throw new Error('Too many requests. Try again after 1 hour.');
+  cache.put('rl_adminpin', String(n + 1), 3600);
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  cache.put('otp_adminpin', code, 600);
+  MailApp.sendEmail({ to: to, name: cfg('APP_NAME_EN'), subject: cfg('APP_NAME_EN') + ' admin PIN code: ' + code,
+    htmlBody: '<div style="font-family:Arial;font-size:15px"><p>Code to set your admin PIN / అడ్మిన్ PIN సెట్ చేయడానికి కోడ్:</p><p style="font-size:28px;letter-spacing:6px"><b>' + code + '</b></p><p>Valid 10 minutes. If you did not ask for this, ignore this email.</p></div>' });
+  audit('ADMIN?', 'ADMIN_PIN_OTP', {});
+  return { sentTo: maskEmail(to) };
+}
+function adminSetPin(p) {
+  const cache = CacheService.getScriptCache(), want = cache.get('otp_adminpin');
+  if (!want || String(p.otp || '').trim() !== want) throw new Error('Wrong or expired code');
+  const pin = String(p.newPin || '').trim();
+  if (!/^\d{4,8}$/.test(pin)) throw new Error('PIN must be 4 to 8 digits');
+  cache.remove('otp_adminpin');
+  const row = readAll('Settings').find(function (r) { return r.key === 'ADMIN_PIN'; });
+  if (row) updateRow('Settings', row._row, { value: pin }); else appendRow('Settings', { key: 'ADMIN_PIN', value: pin, help: 'Admin PIN' });
+  _cfgCache = null;
+  audit('ADMIN', 'ADMIN_PIN_SET', {});
   return { adminToken: makeToken('ADMIN', 30) };
 }
 
@@ -1437,5 +1465,6 @@ const ACTIONS = {
   adminSetUserStatus: adminSetUserStatus, adminRainOff: adminRainOff, adminClaims: adminClaims, adminDecideClaim: adminDecideClaim,
   adminBroadcast: adminBroadcast, addReview: addReview, bookPair: bookPair, bookGroup: bookGroup, addPlayers: addPlayers, quote: quote,
   adminOffers: adminOffers, adminSaveOffer: adminSaveOffer, adminPushOffer: adminPushOffer,
-  adminReviews: adminReviews, adminSetReview: adminSetReview, adminStats: adminStats
+  adminReviews: adminReviews, adminSetReview: adminSetReview, adminStats: adminStats,
+  adminPinOtp: adminPinOtp, adminSetPin: adminSetPin
 };
