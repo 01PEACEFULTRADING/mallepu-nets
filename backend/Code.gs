@@ -59,7 +59,7 @@ const DEFAULT_SETTINGS = [
   ['EXEMPT_EMAILS','mallepucricketnets@gmail.com','Comma-separated emails that skip OTP (e.g. your own)'],
   ['MOTIVATION_HOURS','5,16','IST hours to send motivation notifications to everyone (blank = off)'],
   ['REMIND_BEFORE_MIN','60','Send slot reminder about this many minutes before start'],
-  ['FCM_PROJECT','','Firebase project id for notifications (filled during setup)'],
+  ['FCM_PROJECT','mallepu-nets','Firebase project id for notifications'],
   ['ASK_REVIEW','YES','Send "share your experience" notification after a slot (YES/NO)']
 ];
 
