@@ -9,6 +9,12 @@
  */
 
 const TZ = 'Asia/Kolkata';
+// The bookings Google Sheet (works both as a standalone script and inside the sheet).
+const SHEET_ID = '1xAAcPXN8SX7RsB4Rs3wT-XfwD5DnOxLneykcSUmgDsc';
+function book_() {
+  try { const a = SpreadsheetApp.getActiveSpreadsheet(); if (a) return a; } catch (e) {}
+  return SpreadsheetApp.openById(SHEET_ID);
+}
 
 const HEADERS = {
   Users:    ['id','name','fatherName','mobile','email','village','address','isMinorGuardian','createdAt','termsVersion','termsAcceptedAt','status','lang'],
@@ -96,7 +102,7 @@ const MOTIVATION = {
 /* ============================== SETUP ============================== */
 
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = book_();
   Object.keys(HEADERS).forEach(function (name) {
     let s = ss.getSheetByName(name);
     if (!s) s = ss.insertSheet(name);
@@ -158,7 +164,7 @@ function api(action, p) {
 
 /* ============================== HELPERS ============================== */
 
-function sheet(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
+function sheet(name) { return book_().getSheetByName(name); }
 
 function norm(v) {
   if (v instanceof Date) {
